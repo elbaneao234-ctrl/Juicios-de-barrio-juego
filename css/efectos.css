@@ -1,70 +1,208 @@
 /* ==========================================================================
-   efectos.css — Animaciones de impacto          (responsable: ARTE / CSS)
+   efectos.css — Animaciones de impacto          (responsable: GUION / ARTE CSS)
    ui.js añade/quita las clases de este archivo.
-   OJO: las duraciones de aquí deben coincidir con DURACION en js/ui.js.
+   OJO: las duraciones de aquí deben coincidir con DURACION en js/ui.js:
+     objecion/protesto = 1300 ms · tomaya = 1500 ms
+     flash/temblor = 500 ms      · zoom = 1200 ms
    ========================================================================== */
 
-/* ---------- Flash blanco ---------- */
-.flash { position: absolute; inset: 0; z-index: 60; background: #fff; opacity: 0; pointer-events: none; }
-.flash.activo { animation: flash-blanco .5s ease-out; }
-@keyframes flash-blanco { 0% { opacity: .95; } 100% { opacity: 0; } }
-
-/* ---------- Temblor de pantalla (se aplica a #juzgado) ---------- */
-.screen-shake { animation: screen-shake .5s cubic-bezier(.36, .07, .19, .97) both; }
-@keyframes screen-shake {
-  10%, 90% { transform: translate(-.4%, .2%); }
-  20%, 80% { transform: translate(.8%, -.4%); }
-  30%, 50%, 70% { transform: translate(-1.4%, .6%); }
-  40%, 60% { transform: translate(1.4%, -.6%); }
+/* ---------- Flash blanco (500 ms) ---------- */
+.flash {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #fffbe8 42%, #ffffff 100%);
+  box-shadow: inset 0 0 9cqw rgba(255, 210, 63, .7);
+}
+.flash.activo { animation: flash-blanco .5s ease-out both; }
+@keyframes flash-blanco {
+  0%   { opacity: 1; }
+  16%  { opacity: .84; }
+  40%  { opacity: .46; }
+  100% { opacity: 0; }
 }
 
-/* ---------- Zoom dramático (se aplica a #escenario) ---------- */
-.zoom-dramatico { animation: zoom-dramatico 1.2s ease-in-out both; }
+/* ---------- Temblor de pantalla (500 ms, se aplica a #juzgado) ---------- */
+.screen-shake { animation: screen-shake .5s cubic-bezier(.36, .07, .19, .97) both; }
+@keyframes screen-shake {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  8%  { transform: translate(-1%, .4%) rotate(-.5deg); }
+  16% { transform: translate(1.2%, -.6%) rotate(.55deg); }
+  26% { transform: translate(-1.6%, .85%) rotate(-.55deg) scale(1.012); }
+  36% { transform: translate(1.7%, -.8%) rotate(.45deg) scale(1.012); }
+  46% { transform: translate(-1.35%, .6%) rotate(-.35deg); }
+  58% { transform: translate(1.05%, -.45%) rotate(.28deg); }
+  70% { transform: translate(-.7%, .3%) rotate(-.18deg); }
+  82% { transform: translate(.42%, -.18%) rotate(.1deg); }
+  91% { transform: translate(-.2%, .08%); }
+}
+
+/* ---------- Zoom dramático (1200 ms, se aplica a #escenario) ---------- */
+.zoom-dramatico {
+  animation: zoom-dramatico 1.2s cubic-bezier(.2, .82, .25, 1) both;
+  will-change: transform, filter;
+}
 @keyframes zoom-dramatico {
-  0% { transform: scale(1); }
-  35%, 75% { transform: scale(1.35); }
-  100% { transform: scale(1); }
+  0%   { transform: scale(1) translate(0, 0) rotate(0); filter: saturate(1) contrast(1); }
+  12%  { transform: scale(1.06) translate(0, 0) rotate(0); }
+  27%  { transform: scale(1.42) translate(0, 1.2%) rotate(-.8deg); filter: saturate(1.35) contrast(1.12); }
+  43%  { transform: scale(1.35) translate(0, .9%) rotate(.55deg); filter: saturate(1.28) contrast(1.1); }
+  58%  { transform: scale(1.43) translate(0, 1.25%) rotate(-.45deg); filter: saturate(1.35) contrast(1.12); }
+  72%  { transform: scale(1.32) translate(0, .8%) rotate(.3deg); filter: saturate(1.22) contrast(1.06); }
+  86%  { transform: scale(1.12) translate(0, .25%) rotate(-.1deg); filter: saturate(1.1) contrast(1.02); }
+  100% { transform: scale(1) translate(0, 0) rotate(0); filter: saturate(1) contrast(1); }
+}
+/* Líneas de velocidad en los bordes mientras dura el zoom */
+#escenario.zoom-dramatico::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: repeating-conic-gradient(from 0deg at 50% 42%, rgba(255, 255, 255, .62) 0 1.3deg, transparent 1.3deg 9deg);
+  -webkit-mask-image: radial-gradient(circle at 50% 42%, transparent 0 30%, #000 74%);
+  mask-image: radial-gradient(circle at 50% 42%, transparent 0 30%, #000 74%);
+  animation: zoom-lineas 1.2s ease-out both;
+}
+@keyframes zoom-lineas {
+  0%, 12% { opacity: 0; transform: scale(.7) rotate(0); }
+  27%     { opacity: .85; }
+  43%     { opacity: .45; }
+  58%     { opacity: .8; }
+  78%     { opacity: .22; }
+  100%    { opacity: 0; transform: scale(1.22) rotate(11deg); }
 }
 
 /* ---------- Carteles a pantalla completa ---------- */
-.cartel { position: absolute; inset: 0; z-index: 50; display: none; place-items: center; overflow: hidden; pointer-events: none; }
+.cartel {
+  --c: #1f6feb;
+  --c2: #8ecbff;
+  --c-osc: #0a2a78;
+  --rayo: rgba(45, 125, 255, .78);
+  --rot: -5deg;
+  --dur: 1.3s;
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(14, 9, 36, .12) 0%, rgba(8, 5, 20, .62) 100%);
+}
 .cartel.activo { display: grid; }
-.cartel-objecion { --c: #2b7bff; }
-.cartel-protesto { --c: #e63946; }
-.cartel-tomaya   { --c: #ffb703; }
+.cartel-objecion { --c: #1f6feb; --c2: #8ecbff; --c-osc: #0a2a78; --rayo: rgba(45, 125, 255, .78); --rot: -5deg; --dur: 1.3s; }
+.cartel-protesto { --c: #e63946; --c2: #ff9aa4; --c-osc: #7a0c18; --rayo: rgba(230, 57, 70, .8); --rot: 4deg; --dur: 1.3s; }
+.cartel-tomaya   { --c: #ffb703; --c2: #fff08a; --c-osc: #9a5200; --rayo: rgba(255, 183, 3, .82); --rot: -3deg; --dur: 1.5s; }
 
-/* Rayos de fondo */
+/* Rayos de fondo + resplandor central */
 .cartel::before {
-  content: ""; position: absolute; inset: -50%;
-  background: repeating-conic-gradient(var(--c, #2b7bff) 0 4deg, transparent 4deg 12deg);
-  opacity: 0; animation: cartel-rayos 1.3s linear both;
+  content: "";
+  position: absolute;
+  inset: -65%;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .95) 0%, var(--c2) 15%, transparent 50%),
+    repeating-conic-gradient(from 0deg at 50% 50%, var(--rayo) 0 4.5deg, transparent 4.5deg 13deg);
+  opacity: 0;
+  animation: cartel-rayos var(--dur) cubic-bezier(.16, .84, .3, 1) both;
 }
+
+/* Bandas de velocidad diagonales */
+.cartel::after {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(112deg, transparent 0 6.2cqw, rgba(255, 255, 255, .88) 6.2cqw 7.4cqw, transparent 7.4cqw 13.5cqw);
+  opacity: 0;
+  animation: cartel-bandas var(--dur) cubic-bezier(.2, .7, .3, 1) both;
+}
+
+/* Texto gigante con contorno, 3D y eco */
 .cartel span {
-  position: relative; font-family: var(--fuente-titulo); font-size: 14cqw; line-height: 1; color: #fff;
-  -webkit-text-stroke: .7cqw var(--c, #2b7bff); paint-order: stroke fill;
-  text-shadow: .8cqw .8cqw 0 rgba(0, 0, 0, .45);
-  transform: rotate(-5deg); animation: cartel-golpe 1.3s cubic-bezier(.2, 1.5, .4, 1) both;
+  position: relative;
+  z-index: 2;
+  max-width: 97cqw;
+  color: #fffdf5;
+  font-family: var(--fuente-titulo);
+  font-size: 14.8cqw;
+  line-height: .9;
+  letter-spacing: -.005em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-text-stroke: .85cqw var(--c);
+  paint-order: stroke fill;
+  text-shadow:
+    0 .34cqw 0 var(--c-osc),
+    .58cqw .8cqw 0 rgba(10, 7, 24, .92),
+    1.05cqw 1.25cqw 0 rgba(10, 7, 24, .32);
+  transform: rotate(var(--rot));
+  animation: cartel-golpe var(--dur) cubic-bezier(.18, 1.35, .35, 1) both;
 }
-.cartel-tomaya span { animation-duration: 1.5s; }
-.cartel-tomaya::before { animation-duration: 1.5s; }
+.cartel span::before {
+  content: "";
+  position: absolute;
+  left: .55cqw;
+  top: .72cqw;
+  z-index: -1;
+  color: var(--c2);
+  white-space: nowrap;
+  -webkit-text-stroke: .85cqw var(--c-osc);
+  paint-order: stroke fill;
+  text-shadow: none;
+}
+.cartel-objecion span::before { content: "¡OBJECIÓN!"; }
+.cartel-protesto span::before { content: "¡PROTESTO!"; }
+.cartel-tomaya span::before   { content: "¡TOMA YA!"; }
+.cartel-tomaya span { font-size: 16.4cqw; letter-spacing: .01em; }
 
 @keyframes cartel-golpe {
-  0%   { transform: scale(4) rotate(-14deg); opacity: 0; }
-  15%  { transform: scale(1) rotate(-5deg); opacity: 1; }
-  22%  { transform: scale(1.08) rotate(-5deg); }
-  30%, 80% { transform: scale(1) rotate(-5deg); opacity: 1; }
-  100% { transform: scale(1.15) rotate(-5deg); opacity: 0; }
+  0%   { transform: scale(4.4) rotate(calc(var(--rot) - 12deg)); opacity: 0; filter: blur(.7cqw); }
+  9%   { opacity: 1; filter: blur(0); }
+  15%  { transform: scale(.88) rotate(var(--rot)); }
+  21%  { transform: scale(1.12) rotate(calc(var(--rot) + 1deg)); }
+  27%  { transform: scale(.98) rotate(var(--rot)); }
+  34%  { transform: scale(1.03) rotate(calc(var(--rot) - .6deg)); }
+  42%, 80% { transform: scale(1) rotate(var(--rot)); opacity: 1; filter: blur(0); }
+  100% { transform: scale(1.18) rotate(calc(var(--rot) + 2deg)); opacity: 0; filter: blur(.15cqw); }
 }
 @keyframes cartel-rayos {
-  0%   { transform: rotate(0); opacity: 0; }
-  15%  { opacity: .4; }
-  100% { transform: rotate(40deg); opacity: 0; }
+  0%   { transform: scale(.35) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  28%  { opacity: .86; }
+  70%  { opacity: .58; }
+  100% { transform: scale(1.18) rotate(34deg); opacity: 0; }
+}
+@keyframes cartel-bandas {
+  0%   { transform: translateX(-28%) skewX(-8deg); opacity: 0; }
+  12%  { opacity: .85; }
+  45%  { opacity: .35; }
+  100% { transform: translateX(28%) skewX(-8deg); opacity: 0; }
 }
 
 /* ---------- Accesibilidad: menos movimiento ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .screen-shake, .zoom-dramatico { animation: none; }
-  .cartel::before { display: none; }
-  .cartel span { animation-name: cartel-suave; }
-  @keyframes cartel-suave { 0%, 100% { opacity: 0; } 15%, 80% { opacity: 1; } }
+  .screen-shake,
+  .zoom-dramatico { animation: none !important; }
+  #escenario.zoom-dramatico::after { display: none; }
+  .flash.activo { animation: none !important; opacity: 0; }
+
+  .cartel { background: rgba(8, 5, 20, .82); }
+  .cartel::before,
+  .cartel::after { display: none; }
+  .cartel span::before { display: none; }
+  .cartel span,
+  .cartel-tomaya span {
+    animation: cartel-suave var(--dur) ease both;
+    filter: none;
+  }
+  @keyframes cartel-suave {
+    0%, 100% { opacity: 0; }
+    10%, 82% { opacity: 1; }
+  }
 }

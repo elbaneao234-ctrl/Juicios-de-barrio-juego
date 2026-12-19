@@ -26,13 +26,16 @@ Los placeholders cambian la cara según palabras del nombre de la expresión:
   trist / derrot / llor -> triste
   (cualquier otra)      -> cara neutra
 
-Sprites que usa data/caso1.json:
-  juez_neutro.png        juez_enfadado.png
-  fiscal_sonriente.png
-  defensa_enfadado.png   defensa_triunfante.png
-  testigo_nervioso.png   testigo_seguro.png
-  testigo_asustado.png   testigo_sudando.png
-  paco_feliz.png
+Sprites que usa data/caso1.json (El Caso del Táper de las 3 de la Mañana):
+  Juez Anselmo:  juez_neutro.png  juez_sorprendido.png  juez_enfadado.png  juez_contento.png
+  Fiscal Rebollo: fiscal_sonriente.png  fiscal_asustado.png
+  Defensa:       defensa_enfadado.png  defensa_triunfante.png
+  Manolo:        testigo_seguro.png  testigo_nervioso.png  testigo_asustado.png  testigo_sudando.png
+  Paco:          paco_asustado.png  paco_feliz.png
+
+Todos los prefijos (juez_, fiscal_, defensa_, testigo_, paco_) ya tienen paleta
+propia en js/ui.js. Las expresiones nuevas (sorprendido, contento, asustado)
+usan las caras del placeholder definidas en sus palabras clave.
 
 Si creas un personaje nuevo, usa su nombre como prefijo (p. ej. doña
 Remedios -> remedios_enfadada.png) y añade su color en PALETAS de js/ui.js

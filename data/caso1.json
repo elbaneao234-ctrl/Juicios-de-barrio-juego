@@ -11,31 +11,49 @@
     "  ir_a_escena (opcional): siguiente escena. Si falta, se pasa a la siguiente del array. Los testimonios la usan para encadenar declaraciones y volver al principio (bucle).",
     "  efecto (opcional, se dispara al entrar en la escena): 'golpe' | 'flash' | 'temblor' | 'zoom' | 'objecion' | 'protesto' | 'tomaya'.",
     "  contradiccion (solo en testimonios): { prueba_id, ir_a_escena }. Si el jugador presenta esa prueba, salta a ir_a_escena. Cualquier otra prueba resta credibilidad. Un testimonio sin contradiccion hace fallar cualquier prueba.",
-    "Las escenas 'final' y 'derrota' cierran el caso y muestran el botón de reiniciar. Pon siempre ir_a_escena en el último diálogo antes de una derrota, para que no se cuele por orden de array."
+    "Las escenas 'final' y 'derrota' cierran el caso y muestran el botón de reiniciar. Pon siempre ir_a_escena en el último diálogo antes de una derrota, para que no se cuele por orden de array.",
+    "Este caso tiene 3 rondas de testimonio (t1_*, t2_*, t3_*), 5 pruebas (3 clave y 2 cómicas) y 4 fallos permitidos antes de la derrota."
   ],
 
-  "titulo": "El Caso de la Tortilla Desaparecida",
+  "titulo": "El Caso del Táper de las 3 de la Mañana",
 
-  "config": { "credibilidad_max": 100, "penalizacion": 25, "escena_inicial": "e01" },
+  "config": {
+    "credibilidad_max": 100,
+    "penalizacion": 25,
+    "escena_inicial": "e01",
+    "escena_derrota": "derrota"
+  },
 
   "pruebas": [
     {
-      "id": "ticket",
-      "nombre": "Ticket del Bar Casa Pepe",
-      "desc": "Dos cañas y una ración de calamares. Hora: 15:02. El bar está a tres kilómetros del portal de Doña Remedios.",
-      "icono": "🧾"
+      "id": "ticket_bingo",
+      "nombre": "Cartón del Bingo Nocturno",
+      "desc": "Cartón del Bingo «El Gordo del Barrio», celebrado en el polideportivo, a 40 minutos del portal. Sello de LÍNEA: 03:04. El presentador certifica que Paco no se levantó de la silla en toda la noche: estaba a una bola de ganar un jamón.",
+      "icono": "🎱"
     },
     {
-      "id": "tupper",
-      "nombre": "Tupper vacío",
-      "desc": "El tupper de Doña Remedios. Huele a tortilla… y a delito. Tiene un pelo de gato.",
+      "id": "camara_portal",
+      "nombre": "Vídeo de la cámara del portal",
+      "desc": "Grabación de las 03:12. Manolo, en pijama de ranas, baja la escalera con el táper de Doña Remedios, lo deja en el felpudo del bajo, hace una reverencia y vuelve a subir. No aparece Paco.",
+      "icono": "📹"
+    },
+    {
+      "id": "taper_vacio",
+      "nombre": "Táper vacío con nota",
+      "desc": "El táper de Doña Remedios. Dentro solo hay una servilleta doblada en forma de cisne y una nota: «Para el que madrugue: las albóndigas me las comí yo. Con pan. — R.». Está vacío, limpio y sin una gota de salsa.",
       "icono": "🍱"
     },
     {
-      "id": "tirachinas",
-      "nombre": "Tirachinas de Manolo",
-      "desc": "Encontrado en el balcón del testigo. Tiene restos de patata. Sospechoso, pero no prueba nada de la hora.",
-      "icono": "🪃"
+      "id": "galleta_perro",
+      "nombre": "Media galleta canina",
+      "desc": "Media galleta con forma de hueso, mordida por Chispa, el perro de Doña Remedios. La otra mitad sigue en el estómago de Chispa. No aclara nada del caso, pero Chispa mueve el rabo con orgullo.",
+      "icono": "🦴"
+    },
+    {
+      "id": "reglamento",
+      "nombre": "Reglamento de la comunidad",
+      "desc": "Reglamento de la Comunidad Los Geranios. Art. 1: prohibido tender ropa los domingos. Art. 2: las mascotas deben saludar al portero. Art. 3: ninguna reunión de vecinos puede coincidir con el bingo. No menciona tápers, albóndigas, acordeones ni geranios.",
+      "icono": "📜"
     }
   ],
 
@@ -43,72 +61,231 @@
     {
       "id": "e01", "tipo": "dialogo", "personaje": "Juez Anselmo", "sprite": "juez_neutro", "tonoVoz": "grave",
       "efecto": "golpe",
-      "texto": "Se abre la sesión del Juzgado de Barrio número 7. Silencio en la sala, y el del fondo que baje el volumen del partido.",
+      "texto": "Se abre la sesión del Juzgado de Barrio número 7. Silencio en la sala, y el del fondo que baje el volumen del partido: aquí se viene a impartir justicia y a terminar antes de las dos.",
       "ir_a_escena": "e02"
     },
     {
-      "id": "e02", "tipo": "dialogo", "personaje": "Fiscal Rebollo", "sprite": "fiscal_sonriente", "tonoVoz": "agudo",
-      "texto": "Señoría, Doña Remedios dejó una tortilla de patatas enfriándose en la ventana. ¡Y el acusado, Paco, se la ha zampado!",
+      "id": "e02", "tipo": "dialogo", "personaje": "Juez Anselmo", "sprite": "juez_neutro", "tonoVoz": "grave",
+      "texto": "Único asunto del día: el vecino del 2ºB, Francisco «Paco» Pérez, está acusado de robar un táper de albóndigas a las tres de la madrugada. Fiscal, ilustre la acusación antes de que me arrepienta de haber desayunado.",
       "ir_a_escena": "e03"
     },
     {
-      "id": "e03", "tipo": "dialogo", "personaje": "Defensa", "sprite": "defensa_enfadado", "tonoVoz": "medio",
-      "texto": "¡Mi cliente es inocente! Lo único que tiene en su historial es una adicción al pan con tomate.",
+      "id": "e03", "tipo": "dialogo", "personaje": "Fiscal Rebollo", "sprite": "fiscal_sonriente", "tonoVoz": "agudo",
+      "texto": "¡Señoría, es un caso estremecedor! Anoche, a las 03:00, el acusado se coló en el felpudo de Doña Remedios, sustrajo un táper de albóndigas, se lo zampó y devolvió el táper vacío. ¡Y como guinda, según la denuncia, amenizó el robo con un solo de acordeón!",
       "ir_a_escena": "e04"
     },
     {
-      "id": "e04", "tipo": "dialogo", "personaje": "Juez Anselmo", "sprite": "juez_neutro", "tonoVoz": "grave",
-      "texto": "Muy bien. Que declare el único testigo: Manolo, el vecino del tercero.",
+      "id": "e04", "tipo": "dialogo", "personaje": "Defensa", "sprite": "defensa_enfadado", "tonoVoz": "medio",
+      "efecto": "protesto",
+      "texto": "¡Protesto! Mi cliente es inocente. A las tres de la mañana estaba en el Bingo Nocturno, y lo único que robó fue protagonismo a los demás jugadores.",
       "ir_a_escena": "e05"
     },
     {
-      "id": "e05", "tipo": "testimonio", "personaje": "Manolo", "sprite": "testigo_nervioso", "tonoVoz": "nervioso",
-      "texto": "Yo estaba regando mis geranios en el balcón, como cada tarde. ¡Soy un hombre de costumbres!",
+      "id": "e05", "tipo": "dialogo", "personaje": "Juez Anselmo", "sprite": "juez_neutro", "tonoVoz": "grave",
+      "texto": "Que hable el acusado. Y que sea breve, que el menú del día de Casa Pepe no espera.",
       "ir_a_escena": "e06"
     },
     {
-      "id": "e06", "tipo": "testimonio", "personaje": "Manolo", "sprite": "testigo_seguro", "tonoVoz": "nervioso",
-      "texto": "Y a las tres en punto de la tarde vi a Paco salir del portal de Doña Remedios con la tortilla debajo del brazo.",
-      "ir_a_escena": "e07",
-      "contradiccion": { "prueba_id": "ticket", "ir_a_escena": "e08" }
+      "id": "e06", "tipo": "dialogo", "personaje": "Paco", "sprite": "paco_asustado", "tonoVoz": "susurro",
+      "texto": "Yo... yo solo fui al bingo, señoría. Estaba a una bola de ganar un jamón. Nunca he robado ni una aceituna.",
+      "ir_a_escena": "e07"
     },
     {
-      "id": "e07", "tipo": "testimonio", "personaje": "Manolo", "sprite": "testigo_seguro", "tonoVoz": "nervioso",
-      "texto": "¡Estoy seguro de que era él! Llevaba su camiseta de tirantes y esa mirada de hambre atrasada.",
-      "ir_a_escena": "e05"
+      "id": "e07", "tipo": "dialogo", "personaje": "Fiscal Rebollo", "sprite": "fiscal_sonriente", "tonoVoz": "agudo",
+      "texto": "¡Exactamente lo que diría un ladrón de albóndigas! Señoría, pido que declare el único testigo: Manolo, del 4ºA, presidente de la comunidad y vigilante honorario de balcones.",
+      "ir_a_escena": "e08"
     },
     {
-      "id": "e08", "tipo": "dialogo", "personaje": "Manolo", "sprite": "testigo_asustado", "tonoVoz": "nervioso",
-      "efecto": "zoom",
-      "texto": "¿Un ticket? ¿De las tres y dos minutos? ¡Pero si ese bar está a tres kilómetros del portal!",
+      "id": "e08", "tipo": "dialogo", "personaje": "Juez Anselmo", "sprite": "juez_neutro", "tonoVoz": "grave",
+      "texto": "Que pase el testigo. Y que alguien explique por qué la defensa trae una carpeta con una galleta mordida.",
       "ir_a_escena": "e09"
     },
     {
-      "id": "e09", "tipo": "dialogo", "personaje": "Defensa", "sprite": "defensa_triunfante", "tonoVoz": "medio",
-      "efecto": "flash",
-      "texto": "Exacto. Paco estaba zampándose unos calamares. No pudo estar en dos sitios a la vez… ni siquiera con su apetito.",
+      "id": "e09", "tipo": "dialogo", "personaje": "Defensa", "sprite": "defensa_enfadado", "tonoVoz": "medio",
+      "texto": "Es parte de la estrategia, señoría. La llamo «diversión procesal».",
       "ir_a_escena": "e10"
     },
     {
-      "id": "e10", "tipo": "dialogo", "personaje": "Manolo", "sprite": "testigo_sudando", "tonoVoz": "nervioso",
-      "texto": "¡Vale, fui yo! Mi mujer me tiene a dieta y esa tortilla olía tan bien… ¡Lo hice por amor a la patata!",
+      "id": "e10", "tipo": "dialogo", "personaje": "Manolo", "sprite": "testigo_seguro", "tonoVoz": "nervioso",
+      "texto": "¡Presente! Manolo Jiménez, del 4ºA, presidente de la comunidad, regador oficial de geranios y testigo de todo lo que pasa en ese portal.",
       "ir_a_escena": "e11"
     },
     {
       "id": "e11", "tipo": "dialogo", "personaje": "Juez Anselmo", "sprite": "juez_neutro", "tonoVoz": "grave",
-      "efecto": "golpe",
-      "texto": "Orden en la sala. Queda demostrado que Paco es inocente y que Manolo debe una tortilla, con cebolla, a Doña Remedios.",
-      "ir_a_escena": "e12"
+      "texto": "Muy bien, señor Manolo. Declare lo que vio. Y recuerde: ha jurado decir la verdad, no la versión que más le convenga a sus geranios.",
+      "ir_a_escena": "t1_1"
     },
     {
-      "id": "e12", "tipo": "final", "personaje": "Paco", "sprite": "paco_feliz", "tonoVoz": "medio",
+      "id": "t1_1", "tipo": "testimonio", "personaje": "Manolo", "sprite": "testigo_seguro", "tonoVoz": "nervioso",
+      "texto": "Juro por mi regadera que declararé toda la verdad, solo la verdad y lo que se alcanza a ver desde un cuarto piso.",
+      "ir_a_escena": "t1_2"
+    },
+    {
+      "id": "t1_2", "tipo": "testimonio", "personaje": "Manolo", "sprite": "testigo_seguro", "tonoVoz": "nervioso",
+      "texto": "A las tres en punto vi a Paco saliendo del portal con el táper de Doña Remedios.",
+      "ir_a_escena": "t1_3",
+      "contradiccion": { "prueba_id": "ticket_bingo", "ir_a_escena": "r1_1" }
+    },
+    {
+      "id": "t1_3", "tipo": "testimonio", "personaje": "Manolo", "sprite": "testigo_seguro", "tonoVoz": "nervioso",
+      "texto": "Mis geranios, por cierto, están preciosos esta temporada. Los riego todas las noches.",
+      "ir_a_escena": "t1_1"
+    },
+    {
+      "id": "r1_1", "tipo": "dialogo", "personaje": "Manolo", "sprite": "testigo_asustado", "tonoVoz": "nervioso",
+      "efecto": "zoom",
+      "texto": "¿Un cartón del bingo sellado a las 03:04? ¡Pero si el polideportivo está a cuarenta minutos del portal! Será... será una coincidencia.",
+      "ir_a_escena": "r1_2"
+    },
+    {
+      "id": "r1_2", "tipo": "dialogo", "personaje": "Defensa", "sprite": "defensa_triunfante", "tonoVoz": "medio",
+      "efecto": "flash",
+      "texto": "El presentador certifica que Paco no se levantó de la silla en toda la noche: estaba a una bola de ganar un jamón. A las 03:00 era físicamente imposible que saliera de ese portal.",
+      "ir_a_escena": "r1_3"
+    },
+    {
+      "id": "r1_3", "tipo": "dialogo", "personaje": "Juez Anselmo", "sprite": "juez_sorprendido", "tonoVoz": "grave",
+      "texto": "Un alibi de jamón. No es el más elegante que he visto, pero es sólido. Testigo, ¿seguro que era Paco?",
+      "ir_a_escena": "r1_4"
+    },
+    {
+      "id": "r1_4", "tipo": "dialogo", "personaje": "Manolo", "sprite": "testigo_sudando", "tonoVoz": "nervioso",
+      "texto": "¡Bueno, quizá no era exactamente Paco! La emoción del momento... Pero alguien salió del portal con el táper, ¡y desde luego yo no fui! ¡Yo no bajé en toda la noche!",
+      "ir_a_escena": "r1_5"
+    },
+    {
+      "id": "r1_5", "tipo": "dialogo", "personaje": "Juez Anselmo", "sprite": "juez_neutro", "tonoVoz": "grave",
+      "texto": "¿Y qué dice la cámara del portal, esa que se activó sola a las 03:12? La defensa la tiene en su carpeta.",
+      "ir_a_escena": "r1_6"
+    },
+    {
+      "id": "r1_6", "tipo": "dialogo", "personaje": "Defensa", "sprite": "defensa_enfadado", "tonoVoz": "medio",
+      "texto": "Lo estaba esperando, señoría. Y créame: la cámara no parpadea.",
+      "ir_a_escena": "t2_1"
+    },
+    {
+      "id": "t2_1", "tipo": "testimonio", "personaje": "Manolo", "sprite": "testigo_seguro", "tonoVoz": "nervioso",
+      "texto": "Cuando vi semejante fechoría desde mi balcón, bajé la persiana y me fui a dormir la siesta nocturna.",
+      "ir_a_escena": "t2_2"
+    },
+    {
+      "id": "t2_2", "tipo": "testimonio", "personaje": "Manolo", "sprite": "testigo_seguro", "tonoVoz": "nervioso",
+      "texto": "Y no bajé al portal en toda la noche. ¡Que me salgan pelos en la peluca si miento!",
+      "ir_a_escena": "t2_3",
+      "contradiccion": { "prueba_id": "camara_portal", "ir_a_escena": "r2_1" }
+    },
+    {
+      "id": "t2_3", "tipo": "testimonio", "personaje": "Manolo", "sprite": "testigo_seguro", "tonoVoz": "nervioso",
+      "texto": "Y que conste que mis geranios son los más guapos de la comunidad. Eso no lo niega nadie.",
+      "ir_a_escena": "t2_1"
+    },
+    {
+      "id": "r2_1", "tipo": "dialogo", "personaje": "Manolo", "sprite": "testigo_asustado", "tonoVoz": "nervioso",
+      "efecto": "zoom",
+      "texto": "¿A las 03:12? ¡Ese pijama de ranas es de mi cuñado! Yo... yo no sé quién es ese hombre tan educado con los felpudos.",
+      "ir_a_escena": "r2_2"
+    },
+    {
+      "id": "r2_2", "tipo": "dialogo", "personaje": "Defensa", "sprite": "defensa_triunfante", "tonoVoz": "medio",
+      "efecto": "flash",
+      "texto": "La cámara lo grabó bajando con el táper, dejándolo en el felpudo y haciendo una reverencia. O su cuñado tiene su misma cara, su misma calva y su mismo pijama.",
+      "ir_a_escena": "r2_3"
+    },
+    {
+      "id": "r2_3", "tipo": "dialogo", "personaje": "Juez Anselmo", "sprite": "juez_enfadado", "tonoVoz": "grave",
+      "efecto": "golpe",
+      "texto": "Testigo, ¿se está usted quedando con el juzgado? Porque el juzgado no se deja.",
+      "ir_a_escena": "r2_4"
+    },
+    {
+      "id": "r2_4", "tipo": "dialogo", "personaje": "Manolo", "sprite": "testigo_sudando", "tonoVoz": "nervioso",
+      "texto": "¡Está bien, está bien! Bajé a las 03:12. Pero solo para devolver el táper. ¡Y estaba lleno hasta arriba de albóndigas, se lo juro! Porque... ¿eh...? Alguien tenía que devolverlo, ¿no?",
+      "ir_a_escena": "r2_5"
+    },
+    {
+      "id": "r2_5", "tipo": "dialogo", "personaje": "Juez Anselmo", "sprite": "juez_sorprendido", "tonoVoz": "grave",
+      "texto": "Un vecino ejemplar que devuelve tápers ajenos a medianoche. Qué conmovedor. Defensa, ¿tiene algo que decir sobre el contenido de ese táper?",
+      "ir_a_escena": "r2_6"
+    },
+    {
+      "id": "r2_6", "tipo": "dialogo", "personaje": "Defensa", "sprite": "defensa_enfadado", "tonoVoz": "medio",
+      "texto": "Muchísimo, señoría. Y me temo que el señor Manolo acaba de meter la pata... con albóndigas y todo.",
+      "ir_a_escena": "t3_1"
+    },
+    {
+      "id": "t3_1", "tipo": "testimonio", "personaje": "Manolo", "sprite": "testigo_seguro", "tonoVoz": "nervioso",
+      "texto": "Vale, sí: bajé el táper al portal a las 03:12. Lo hice para devolverlo. Un vecino ejemplar hace cosas así.",
+      "ir_a_escena": "t3_2"
+    },
+    {
+      "id": "t3_2", "tipo": "testimonio", "personaje": "Manolo", "sprite": "testigo_seguro", "tonoVoz": "nervioso",
+      "texto": "Además, cuando lo llevaba estaba lleno hasta arriba de albóndigas. ¡Hasta olía a albóndigas con pan!",
+      "ir_a_escena": "t3_3",
+      "contradiccion": { "prueba_id": "taper_vacio", "ir_a_escena": "r3_1" }
+    },
+    {
+      "id": "t3_3", "tipo": "testimonio", "personaje": "Manolo", "sprite": "testigo_seguro", "tonoVoz": "nervioso",
+      "texto": "Y lo dejé en el felpudo con muchísimo cuidado. ¡Hasta le hice una reverencia!",
+      "ir_a_escena": "t3_1"
+    },
+    {
+      "id": "r3_1", "tipo": "dialogo", "personaje": "Manolo", "sprite": "testigo_asustado", "tonoVoz": "nervioso",
+      "efecto": "zoom",
+      "texto": "¿Vacío? ¿Y esa nota dice que Doña Remedios se comió las albóndigas... con pan? ¡Pero si olían muchísimo! ¡Olían a albóndigas con tomate y todo!",
+      "ir_a_escena": "r3_2"
+    },
+    {
+      "id": "r3_2", "tipo": "dialogo", "personaje": "Defensa", "sprite": "defensa_triunfante", "tonoVoz": "medio",
+      "efecto": "flash",
+      "texto": "Exacto: dentro solo había una servilleta doblada en forma de cisne y esta nota: «Para el que madrugue: las albóndigas me las comí yo. Con pan. — R.». El táper estaba vacío, limpio y sin una gota de salsa.",
+      "ir_a_escena": "r3_3"
+    },
+    {
+      "id": "r3_3", "tipo": "dialogo", "personaje": "Juez Anselmo", "sprite": "juez_sorprendido", "tonoVoz": "grave",
+      "texto": "Señor Manolo, ¿cómo puede oler un táper vacío que, según usted, ni siquiera abrió?",
+      "ir_a_escena": "r3_4"
+    },
+    {
+      "id": "r3_4", "tipo": "dialogo", "personaje": "Manolo", "sprite": "testigo_sudando", "tonoVoz": "nervioso",
+      "texto": "Porque... porque llevo tres semanas sonámbulo. Me levanto, hago la ronda, cojo el táper de Doña Remedios y me vuelvo a la cama. ¡Yo creía que eran sueños de hambre! Anoche, para disimular, lo devolví con un cisne de papel.",
+      "ir_a_escena": "r3_5"
+    },
+    {
+      "id": "r3_5", "tipo": "dialogo", "personaje": "Juez Anselmo", "sprite": "juez_enfadado", "tonoVoz": "grave",
+      "efecto": "golpe",
+      "texto": "¿Y el acordeón? ¿Y el solo de acordeón a las tres de la mañana?",
+      "ir_a_escena": "r3_6"
+    },
+    {
+      "id": "r3_6", "tipo": "dialogo", "personaje": "Manolo", "sprite": "testigo_asustado", "tonoVoz": "nervioso",
+      "texto": "¿Qué acordeón? ¡Si en mi casa el único instrumento que suena es mi mujer roncando! Bueno, y yo. Mi mujer dice que ronco en si bemol.",
+      "ir_a_escena": "r3_7"
+    },
+    {
+      "id": "r3_7", "tipo": "dialogo", "personaje": "Fiscal Rebollo", "sprite": "fiscal_asustado", "tonoVoz": "agudo",
+      "texto": "Señoría, la acusación... esto... solicita que conste en acta que el acordeón era un ronquido. Y que el táper nunca contuvo albóndigas.",
+      "ir_a_escena": "r3_8"
+    },
+    {
+      "id": "r3_8", "tipo": "dialogo", "personaje": "Defensa", "sprite": "defensa_triunfante", "tonoVoz": "medio",
+      "texto": "Doña Remedios dejó el táper vacío como cebo para el misterioso ladrón que llevaba semanas llevándose sus tápers. Y el ladrón resultó ser un sonámbulo con alma de origamista.",
+      "ir_a_escena": "r3_9"
+    },
+    {
+      "id": "r3_9", "tipo": "dialogo", "personaje": "Juez Anselmo", "sprite": "juez_contento", "tonoVoz": "grave",
+      "efecto": "golpe",
+      "texto": "Queda demostrado que el táper nunca contuvo albóndigas, que el acusado estaba ganando un jamón en el bingo y que el único delito aquí es el sonambulismo folclórico del señor Manolo. Paco queda absuelto. Y que alguien le compre una alarma al táper... y tapones a la mujer del testigo.",
+      "ir_a_escena": "final"
+    },
+    {
+      "id": "final", "tipo": "final", "personaje": "Paco", "sprite": "paco_feliz", "tonoVoz": "susurro",
       "efecto": "tomaya",
-      "texto": "¡Gracias, letrado! Os invito a todos a calamares. Eso sí, la tortilla la hace otro."
+      "texto": "¿Yo... libre? ¡Gracias, letrado! Voy a celebrarlo ganando otro jamón en el bingo. Y Manolo, invítame a albóndigas... de las que hace Doña Remedios, ¿eh?"
     },
     {
-      "id": "e13", "tipo": "derrota", "personaje": "Juez Anselmo", "sprite": "juez_enfadado", "tonoVoz": "grave",
+      "id": "derrota", "tipo": "derrota", "personaje": "Juez Anselmo", "sprite": "juez_enfadado", "tonoVoz": "grave",
       "efecto": "golpe",
-      "texto": "Esta defensa ha perdido toda su credibilidad. Paco queda condenado a cocinar para todo el barrio durante un mes. Se levanta la sesión."
+      "texto": "Esta defensa ha agotado su credibilidad. Paco queda condenado a fregar el táper de Doña Remedios durante un año y a escuchar el acordeón de Manolo todos los domingos. Se levanta la sesión."
     }
   ]
 }
