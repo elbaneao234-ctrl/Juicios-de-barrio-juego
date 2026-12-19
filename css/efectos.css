@@ -1,0 +1,70 @@
+/* ==========================================================================
+   efectos.css — Animaciones de impacto          (responsable: ARTE / CSS)
+   ui.js añade/quita las clases de este archivo.
+   OJO: las duraciones de aquí deben coincidir con DURACION en js/ui.js.
+   ========================================================================== */
+
+/* ---------- Flash blanco ---------- */
+.flash { position: absolute; inset: 0; z-index: 60; background: #fff; opacity: 0; pointer-events: none; }
+.flash.activo { animation: flash-blanco .5s ease-out; }
+@keyframes flash-blanco { 0% { opacity: .95; } 100% { opacity: 0; } }
+
+/* ---------- Temblor de pantalla (se aplica a #juzgado) ---------- */
+.screen-shake { animation: screen-shake .5s cubic-bezier(.36, .07, .19, .97) both; }
+@keyframes screen-shake {
+  10%, 90% { transform: translate(-.4%, .2%); }
+  20%, 80% { transform: translate(.8%, -.4%); }
+  30%, 50%, 70% { transform: translate(-1.4%, .6%); }
+  40%, 60% { transform: translate(1.4%, -.6%); }
+}
+
+/* ---------- Zoom dramático (se aplica a #escenario) ---------- */
+.zoom-dramatico { animation: zoom-dramatico 1.2s ease-in-out both; }
+@keyframes zoom-dramatico {
+  0% { transform: scale(1); }
+  35%, 75% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Carteles a pantalla completa ---------- */
+.cartel { position: absolute; inset: 0; z-index: 50; display: none; place-items: center; overflow: hidden; pointer-events: none; }
+.cartel.activo { display: grid; }
+.cartel-objecion { --c: #2b7bff; }
+.cartel-protesto { --c: #e63946; }
+.cartel-tomaya   { --c: #ffb703; }
+
+/* Rayos de fondo */
+.cartel::before {
+  content: ""; position: absolute; inset: -50%;
+  background: repeating-conic-gradient(var(--c, #2b7bff) 0 4deg, transparent 4deg 12deg);
+  opacity: 0; animation: cartel-rayos 1.3s linear both;
+}
+.cartel span {
+  position: relative; font-family: var(--fuente-titulo); font-size: 14cqw; line-height: 1; color: #fff;
+  -webkit-text-stroke: .7cqw var(--c, #2b7bff); paint-order: stroke fill;
+  text-shadow: .8cqw .8cqw 0 rgba(0, 0, 0, .45);
+  transform: rotate(-5deg); animation: cartel-golpe 1.3s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+.cartel-tomaya span { animation-duration: 1.5s; }
+.cartel-tomaya::before { animation-duration: 1.5s; }
+
+@keyframes cartel-golpe {
+  0%   { transform: scale(4) rotate(-14deg); opacity: 0; }
+  15%  { transform: scale(1) rotate(-5deg); opacity: 1; }
+  22%  { transform: scale(1.08) rotate(-5deg); }
+  30%, 80% { transform: scale(1) rotate(-5deg); opacity: 1; }
+  100% { transform: scale(1.15) rotate(-5deg); opacity: 0; }
+}
+@keyframes cartel-rayos {
+  0%   { transform: rotate(0); opacity: 0; }
+  15%  { opacity: .4; }
+  100% { transform: rotate(40deg); opacity: 0; }
+}
+
+/* ---------- Accesibilidad: menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .screen-shake, .zoom-dramatico { animation: none; }
+  .cartel::before { display: none; }
+  .cartel span { animation-name: cartel-suave; }
+  @keyframes cartel-suave { 0%, 100% { opacity: 0; } 15%, 80% { opacity: 1; } }
+}

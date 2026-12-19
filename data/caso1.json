@@ -1,0 +1,114 @@
+{
+  "_esquema": [
+    "El motor ignora las claves que empiezan por guion bajo: esto es solo documentación.",
+    "titulo (texto, obligatorio): nombre del caso.",
+    "config (objeto, opcional): { credibilidad_max: 100, penalizacion: 25, escena_inicial: 'id', escena_derrota: 'id' }. Por defecto: 100, 25, la primera escena y la primera escena de tipo derrota.",
+    "pruebas (array, obligatorio): { id, nombre, desc, icono }. 'id' es lo que usan las contradicciones; 'icono' es un emoji.",
+    "escenas (array, obligatorio): cada escena tiene:",
+    "  id (texto único) · tipo ('dialogo' | 'testimonio' | 'final' | 'derrota')",
+    "  personaje (nombre que se ve en la placa) · sprite ('<personaje>_<expresion>', busca assets/img/<sprite>.png o usa un placeholder)",
+    "  tonoVoz ('grave' | 'medio' | 'agudo' | 'nervioso' | 'susurro', un nombre inventado o un número en Hz) · texto (lo que se escribe en la caja)",
+    "  ir_a_escena (opcional): siguiente escena. Si falta, se pasa a la siguiente del array. Los testimonios la usan para encadenar declaraciones y volver al principio (bucle).",
+    "  efecto (opcional, se dispara al entrar en la escena): 'golpe' | 'flash' | 'temblor' | 'zoom' | 'objecion' | 'protesto' | 'tomaya'.",
+    "  contradiccion (solo en testimonios): { prueba_id, ir_a_escena }. Si el jugador presenta esa prueba, salta a ir_a_escena. Cualquier otra prueba resta credibilidad. Un testimonio sin contradiccion hace fallar cualquier prueba.",
+    "Las escenas 'final' y 'derrota' cierran el caso y muestran el botón de reiniciar. Pon siempre ir_a_escena en el último diálogo antes de una derrota, para que no se cuele por orden de array."
+  ],
+
+  "titulo": "El Caso de la Tortilla Desaparecida",
+
+  "config": { "credibilidad_max": 100, "penalizacion": 25, "escena_inicial": "e01" },
+
+  "pruebas": [
+    {
+      "id": "ticket",
+      "nombre": "Ticket del Bar Casa Pepe",
+      "desc": "Dos cañas y una ración de calamares. Hora: 15:02. El bar está a tres kilómetros del portal de Doña Remedios.",
+      "icono": "🧾"
+    },
+    {
+      "id": "tupper",
+      "nombre": "Tupper vacío",
+      "desc": "El tupper de Doña Remedios. Huele a tortilla… y a delito. Tiene un pelo de gato.",
+      "icono": "🍱"
+    },
+    {
+      "id": "tirachinas",
+      "nombre": "Tirachinas de Manolo",
+      "desc": "Encontrado en el balcón del testigo. Tiene restos de patata. Sospechoso, pero no prueba nada de la hora.",
+      "icono": "🪃"
+    }
+  ],
+
+  "escenas": [
+    {
+      "id": "e01", "tipo": "dialogo", "personaje": "Juez Anselmo", "sprite": "juez_neutro", "tonoVoz": "grave",
+      "efecto": "golpe",
+      "texto": "Se abre la sesión del Juzgado de Barrio número 7. Silencio en la sala, y el del fondo que baje el volumen del partido.",
+      "ir_a_escena": "e02"
+    },
+    {
+      "id": "e02", "tipo": "dialogo", "personaje": "Fiscal Rebollo", "sprite": "fiscal_sonriente", "tonoVoz": "agudo",
+      "texto": "Señoría, Doña Remedios dejó una tortilla de patatas enfriándose en la ventana. ¡Y el acusado, Paco, se la ha zampado!",
+      "ir_a_escena": "e03"
+    },
+    {
+      "id": "e03", "tipo": "dialogo", "personaje": "Defensa", "sprite": "defensa_enfadado", "tonoVoz": "medio",
+      "texto": "¡Mi cliente es inocente! Lo único que tiene en su historial es una adicción al pan con tomate.",
+      "ir_a_escena": "e04"
+    },
+    {
+      "id": "e04", "tipo": "dialogo", "personaje": "Juez Anselmo", "sprite": "juez_neutro", "tonoVoz": "grave",
+      "texto": "Muy bien. Que declare el único testigo: Manolo, el vecino del tercero.",
+      "ir_a_escena": "e05"
+    },
+    {
+      "id": "e05", "tipo": "testimonio", "personaje": "Manolo", "sprite": "testigo_nervioso", "tonoVoz": "nervioso",
+      "texto": "Yo estaba regando mis geranios en el balcón, como cada tarde. ¡Soy un hombre de costumbres!",
+      "ir_a_escena": "e06"
+    },
+    {
+      "id": "e06", "tipo": "testimonio", "personaje": "Manolo", "sprite": "testigo_seguro", "tonoVoz": "nervioso",
+      "texto": "Y a las tres en punto de la tarde vi a Paco salir del portal de Doña Remedios con la tortilla debajo del brazo.",
+      "ir_a_escena": "e07",
+      "contradiccion": { "prueba_id": "ticket", "ir_a_escena": "e08" }
+    },
+    {
+      "id": "e07", "tipo": "testimonio", "personaje": "Manolo", "sprite": "testigo_seguro", "tonoVoz": "nervioso",
+      "texto": "¡Estoy seguro de que era él! Llevaba su camiseta de tirantes y esa mirada de hambre atrasada.",
+      "ir_a_escena": "e05"
+    },
+    {
+      "id": "e08", "tipo": "dialogo", "personaje": "Manolo", "sprite": "testigo_asustado", "tonoVoz": "nervioso",
+      "efecto": "zoom",
+      "texto": "¿Un ticket? ¿De las tres y dos minutos? ¡Pero si ese bar está a tres kilómetros del portal!",
+      "ir_a_escena": "e09"
+    },
+    {
+      "id": "e09", "tipo": "dialogo", "personaje": "Defensa", "sprite": "defensa_triunfante", "tonoVoz": "medio",
+      "efecto": "flash",
+      "texto": "Exacto. Paco estaba zampándose unos calamares. No pudo estar en dos sitios a la vez… ni siquiera con su apetito.",
+      "ir_a_escena": "e10"
+    },
+    {
+      "id": "e10", "tipo": "dialogo", "personaje": "Manolo", "sprite": "testigo_sudando", "tonoVoz": "nervioso",
+      "texto": "¡Vale, fui yo! Mi mujer me tiene a dieta y esa tortilla olía tan bien… ¡Lo hice por amor a la patata!",
+      "ir_a_escena": "e11"
+    },
+    {
+      "id": "e11", "tipo": "dialogo", "personaje": "Juez Anselmo", "sprite": "juez_neutro", "tonoVoz": "grave",
+      "efecto": "golpe",
+      "texto": "Orden en la sala. Queda demostrado que Paco es inocente y que Manolo debe una tortilla, con cebolla, a Doña Remedios.",
+      "ir_a_escena": "e12"
+    },
+    {
+      "id": "e12", "tipo": "final", "personaje": "Paco", "sprite": "paco_feliz", "tonoVoz": "medio",
+      "efecto": "tomaya",
+      "texto": "¡Gracias, letrado! Os invito a todos a calamares. Eso sí, la tortilla la hace otro."
+    },
+    {
+      "id": "e13", "tipo": "derrota", "personaje": "Juez Anselmo", "sprite": "juez_enfadado", "tonoVoz": "grave",
+      "efecto": "golpe",
+      "texto": "Esta defensa ha perdido toda su credibilidad. Paco queda condenado a cocinar para todo el barrio durante un mes. Se levanta la sesión."
+    }
+  ]
+}

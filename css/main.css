@@ -1,0 +1,200 @@
+/* ==========================================================================
+   main.css — Layout y estilo general            (responsable: ARTE / CSS)
+   Todo lo que está DENTRO de #juzgado usa unidades "cqw" (1cqw = 1% del ancho
+   del juzgado), así la vista 16:9 escala entera sin media queries.
+   ========================================================================== */
+
+:root {
+  --tinta: #1a1330;
+  --tinta-2: #2b2150;
+  --blanco: #fffdf5;
+  --amarillo: #ffd23f;
+  --rojo: #e63946;
+  --azul: #2b7bff;
+  --madera: #7b4a2a;
+  --madera-osc: #4e2d17;
+  --azulejo: #2b62b8;
+  --fuente-titulo: Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+  --fuente-texto: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  /* Ancho de la app: el mayor 16:9 que cabe, dejando hueco a los botones */
+  --ancho-app: min(100vw, calc((100vh - 5.5rem) * 16 / 9));
+}
+@supports (height: 100dvh) {
+  :root { --ancho-app: min(100vw, calc((100dvh - 5.5rem) * 16 / 9)); }
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+
+body {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 30%, #3a2a6b, #120c24 70%);
+  color: var(--blanco);
+  font-family: var(--fuente-texto);
+}
+
+#app { width: var(--ancho-app); display: flex; flex-direction: column; gap: .7rem; }
+
+/* ---------- Marco 16:9 ---------- */
+#juzgado {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  overflow: hidden;
+  border: .3rem solid var(--tinta);
+  border-radius: .6rem;
+  box-shadow: 0 .6rem 0 rgba(0, 0, 0, .35);
+  background: var(--tinta);
+  user-select: none;
+}
+#escenario { position: absolute; inset: 0; transform-origin: 50% 35%; }
+
+/* ---------- Fondo del juzgado (placeholder por CSS) ---------- */
+.fondo { position: absolute; inset: 0; }
+.pared { position: absolute; inset: 0 0 38% 0; background: linear-gradient(#e2b650, #c8952c); }
+.zocalo {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 38%;
+  border-top: 1.2cqw solid var(--madera);
+  box-shadow: 0 -.4cqw 0 var(--madera-osc);
+  background-color: #f3f1e7;
+  background-image:
+    radial-gradient(circle, var(--azulejo) 0 .9cqw, transparent 1cqw),
+    linear-gradient(#a9bfe0 .15cqw, transparent .15cqw),
+    linear-gradient(90deg, #a9bfe0 .15cqw, transparent .15cqw);
+  background-size: 6cqw 6cqw;
+}
+.letrero {
+  position: absolute; padding: .8cqw 1.6cqw;
+  background: var(--madera-osc); color: var(--amarillo);
+  border: .35cqw solid var(--madera); border-radius: .6cqw;
+  font-family: var(--fuente-titulo); text-align: center; line-height: 1.15;
+}
+.letrero-juzgado { left: 6cqw; top: 13cqw; font-size: 2.3cqw; transform: rotate(-2deg); }
+.letrero-silencio { right: 7cqw; top: 25cqw; font-size: 1.7cqw; transform: rotate(2deg); background: #fff; color: var(--rojo); border-color: var(--rojo); }
+.balanza { position: absolute; right: 9cqw; top: 9cqw; width: 11cqw; }
+.mesa {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 20%; z-index: 4;
+  background: linear-gradient(var(--madera), var(--madera-osc));
+  border-top: .9cqw solid #a06a3f;
+}
+
+/* ---------- Personaje (sprite o placeholder SVG) ---------- */
+#personaje {
+  position: absolute; left: 50%; bottom: 17%; height: 62%; aspect-ratio: 1 / 2;
+  transform: translateX(-50%); z-index: 3;
+  filter: drop-shadow(0 1cqw 0 rgba(0, 0, 0, .25));
+}
+#personaje > * { display: block; width: 100%; height: 100%; object-fit: contain; animation: aparece .25s ease-out; }
+#personaje.hablando { animation: hablar .28s ease-in-out infinite alternate; }
+@keyframes aparece { from { opacity: 0; transform: translateY(2cqw); } }
+@keyframes hablar { to { transform: translateX(-50%) translateY(-.5cqw); } }
+
+/* ---------- HUD ---------- */
+#hud {
+  position: absolute; left: 2.5cqw; right: 2.5cqw; top: 1.8cqw; z-index: 8;
+  display: flex; justify-content: space-between; align-items: flex-start; pointer-events: none;
+}
+#hud button { pointer-events: auto; }
+.hud-etiqueta { display: block; font-size: 1.6cqw; font-weight: 700; margin-bottom: .4cqw; text-shadow: .15cqw .15cqw 0 var(--tinta); }
+.barra { width: 26cqw; height: 2.6cqw; background: #3b2d62; border: .35cqw solid var(--tinta); border-radius: 1.3cqw; overflow: hidden; box-shadow: 0 0 0 .2cqw var(--blanco); }
+#barra-relleno { height: 100%; width: 100%; transition: width .5s ease, background .3s; }
+#barra-relleno[data-nivel="alta"]  { background: linear-gradient(#8dffb8, #2fbf6a); }
+#barra-relleno[data-nivel="media"] { background: linear-gradient(#ffe680, #f0a800); }
+#barra-relleno[data-nivel="baja"]  { background: linear-gradient(#ff8c96, #e63946); animation: latido .6s ease-in-out infinite alternate; }
+@keyframes latido { to { filter: brightness(1.35); } }
+
+#insignia-testimonio {
+  position: absolute; left: 50%; top: 0; transform: translateX(-50%) rotate(-2deg);
+  padding: .3cqw 2.4cqw; background: var(--amarillo); color: var(--tinta);
+  border: .35cqw solid var(--tinta); border-radius: .8cqw;
+  font-family: var(--fuente-titulo); font-size: 2.6cqw;
+}
+.hud-derecha { display: flex; align-items: center; gap: .8cqw; }
+#titulo-caso { font-size: 1.5cqw; font-style: italic; max-width: 22cqw; text-align: right; text-shadow: .15cqw .15cqw 0 var(--tinta); }
+.mini {
+  font: 700 1.4cqw var(--fuente-texto); padding: .5cqw 1.1cqw; cursor: pointer;
+  background: var(--blanco); color: var(--tinta); border: .25cqw solid var(--tinta); border-radius: .8cqw;
+}
+.mini:hover { background: var(--amarillo); }
+
+/* ---------- Caja de diálogo ---------- */
+#dialogo {
+  position: absolute; left: 3cqw; right: 3cqw; bottom: 2.5cqw; height: 19cqw; z-index: 10;
+  padding: 3cqw 3.4cqw 2cqw; cursor: pointer;
+  background: linear-gradient(rgba(26, 19, 48, .95), rgba(18, 12, 36, .97));
+  border: .45cqw solid var(--blanco); border-radius: 1.2cqw;
+  box-shadow: 0 0 0 .4cqw var(--tinta), 0 1.2cqw 0 rgba(0, 0, 0, .35);
+}
+#nombre {
+  position: absolute; left: 2.2cqw; top: -2.8cqw; padding: .4cqw 2.4cqw .2cqw;
+  background: var(--azul); color: #fff; border: .4cqw solid var(--blanco); border-radius: 1cqw;
+  font-family: var(--fuente-titulo); font-size: 2.3cqw; letter-spacing: .03em;
+}
+#nombre:empty { display: none; }
+#texto { font-size: 2.55cqw; line-height: 1.4; white-space: pre-wrap; text-wrap: pretty; }
+#indicador { position: absolute; right: 2cqw; bottom: 1cqw; font-size: 2.4cqw; color: var(--amarillo); animation: parpadeo 1s steps(2) infinite; }
+@keyframes parpadeo { 50% { opacity: 0; } }
+
+/* Los testimonios se distinguen con color amarillo */
+#juzgado[data-tipo="testimonio"] #dialogo { border-color: var(--amarillo); }
+#juzgado[data-tipo="testimonio"] #nombre { background: var(--amarillo); color: var(--tinta); }
+
+/* ---------- Aviso temporal ---------- */
+#aviso {
+  position: absolute; left: 50%; top: 27cqw; z-index: 30; max-width: 70cqw; text-align: center;
+  transform: translate(-50%, -1cqw); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  padding: 1cqw 2.4cqw; background: rgba(230, 57, 70, .96); border: .4cqw solid #fff; border-radius: 1cqw;
+  font-size: 2.1cqw; font-weight: 700;
+}
+#aviso.activo { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Pantallas de inicio / fin ---------- */
+.pantalla {
+  position: absolute; inset: 0; z-index: 40; display: grid; place-content: center; justify-items: center;
+  gap: 2.2cqw; padding: 4cqw; text-align: center; background: rgba(18, 12, 36, .93);
+}
+.pantalla h1 { font-family: var(--fuente-titulo); font-size: 6.5cqw; font-weight: 400; color: var(--amarillo); text-shadow: .5cqw .5cqw 0 var(--rojo); line-height: 1.05; }
+.pantalla p { font-size: 2.1cqw; line-height: 1.45; }
+#pantalla-fin[data-tipo="derrota"] h1 { color: var(--rojo); text-shadow: .5cqw .5cqw 0 var(--tinta-2); }
+.mensaje-error { color: #ff9aa2; font-size: 1.6cqw !important; }
+
+/* ---------- Botones ---------- */
+#acciones { display: flex; justify-content: center; flex-wrap: wrap; gap: .7rem; }
+.btn {
+  font: 700 1.05rem var(--fuente-texto); padding: .55rem 1.3rem; cursor: pointer;
+  background: var(--amarillo); color: var(--tinta);
+  border: .2rem solid var(--tinta); border-radius: .6rem; box-shadow: 0 .25rem 0 var(--tinta);
+  transition: transform .08s, box-shadow .08s, filter .15s;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.08); }
+.btn:active:not(:disabled) { transform: translateY(.2rem); box-shadow: 0 .05rem 0 var(--tinta); }
+.btn:focus-visible, .mini:focus-visible, .prueba:focus-visible { outline: .25rem solid var(--blanco); outline-offset: .15rem; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-secundario { background: var(--blanco); }
+.btn-peligro { background: var(--rojo); color: #fff; }
+.btn-grande { font-size: 2.3cqw; padding: 1cqw 3cqw; border-width: .35cqw; box-shadow: 0 .6cqw 0 var(--tinta); }
+
+/* ---------- Modal de pruebas ---------- */
+.modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 1rem; background: rgba(0, 0, 0, .72); }
+.modal-panel {
+  width: min(100%, 46rem); max-height: 92vh; overflow: auto; padding: 1.2rem 1.4rem;
+  background: var(--tinta-2); border: .25rem solid var(--blanco); border-radius: .9rem; box-shadow: 0 .6rem 0 rgba(0, 0, 0, .4);
+}
+.modal-panel h2 { font-family: var(--fuente-titulo); font-weight: 400; font-size: 2rem; color: var(--amarillo); }
+#modal-ayuda { margin: .3rem 0 1rem; opacity: .9; }
+.lista-pruebas { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: .8rem; }
+.prueba {
+  display: grid; gap: .25rem; justify-items: start; text-align: left; padding: .8rem; cursor: pointer;
+  background: var(--tinta); color: var(--blanco); font: inherit;
+  border: .18rem solid #6b5aa8; border-radius: .7rem; transition: transform .1s, border-color .1s;
+}
+.prueba:hover { transform: translateY(-.15rem); }
+.prueba[aria-pressed="true"] { border-color: var(--amarillo); background: #3a2d6b; transform: translateY(-.15rem); }
+.prueba-icono { font-size: 2rem; }
+.prueba-nombre { font-weight: 700; }
+.prueba-desc { font-size: .88rem; opacity: .85; }
+.modal-pie { display: flex; justify-content: flex-end; gap: .7rem; margin-top: 1.2rem; }
