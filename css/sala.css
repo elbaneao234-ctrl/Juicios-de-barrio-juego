@@ -1,0 +1,129 @@
+/* El fondo y los atriles se desplazan a distinta velocidad en cada corte. */
+#sala {container-type:size;isolation:isolate;background:#261824}
+#escenario {position:absolute;background:#271819;inset:0;overflow:hidden}
+#fondo {
+  position:absolute; inset:-14% -21%;
+  background:linear-gradient(0deg,#130e22a8,transparent 58%),url(../assets/img/sala.png) center 45%/cover;
+  transform:translateX(var(--paneo,0%)) scale(1.015);
+  filter:brightness(.82);
+  transition:transform .68s cubic-bezier(.22,.74,.21,1),filter .5s
+}
+#sala.general #fondo {transform:scale(.72);filter:none}
+#reparto {position:absolute;inset:0;transition:opacity .42s}
+#sala.general #reparto,#sala.general .mesa {opacity:0}
+#escenario:before {
+  content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 40%,transparent 42%,#0b081344 76%,#0b0615ab)
+}
+.puesto {
+  position:absolute;bottom:2%;left:50%;height:95%;aspect-ratio:1;
+  transform:translateX(calc(-50% + var(--lado)*68cqw)) scale(.7);
+  transform-origin:50% 99%;opacity:0;
+  transition:transform .55s cubic-bezier(.17,.79,.19,1),filter .35s,opacity .28s;
+  filter:brightness(.56) saturate(.72);pointer-events:none
+}
+.puesto.principal {transform:translateX(-50%);opacity:1;z-index:2;filter:none}
+.duelo .puesto.principal {transform:translateX(calc(-50% + var(--lado)*12cqw))}
+.puesto.reaccion {
+  opacity:1;transform:translateX(calc(-50% + var(--lado)*32cqw)) scale(.64);
+  filter:brightness(.68) saturate(.75) blur(.85px)
+}
+.figura,.recorte {width:100%;height:100%;position:relative}
+.figura {filter:drop-shadow(0 6px 12px #10071e7d);transform-origin:50% 100%}
+.figura > img,.figura svg {width:100%;height:100%;object-fit:contain}
+.recorte {overflow:hidden;clip-path:inset(0 0 1.6% 0)}
+.recorte img {position:absolute;width:300%;height:200%;max-width:none}
+.mesa {
+  position:absolute;bottom:0;width:100%;height:7%;z-index:4;border:0;transition:opacity .4s;
+  background:linear-gradient(#f9be70,#9b552c 9%,#3e1914 24%,#210f1b 27%,#793518 32%,#321719 84%);
+  box-shadow:0 -4px 15px #1e0f1455
+}
+.hud {z-index:6;inset:18px 3% auto}
+.hud div {background:#100f20ed;border:1px solid #e8c98680;color:#fff4d8;box-shadow:0 3px 14px #110c164d}
+#barra {height:13px;margin-top:3px}
+#barra::-webkit-meter-bar {background:#514454;border:0}
+#barra::-webkit-meter-optimum-value {background:linear-gradient(90deg,#eb902d,#ffe38a);transition:width .33s}
+#aviso {z-index:8}
+#panel {
+  position:relative;z-index:2;border:0;border-top:2px solid #dcb271;
+  background:linear-gradient(114deg,#191a32,#111124 70%);color:#fff7e8;
+  box-shadow:0 -6px 28px #120a197a
+}
+#nombre {background:#edc377;color:#1b1420;border:1px solid #fff3b7;box-shadow:3px 4px #0e0a1a}
+#texto {font-weight:450;line-height:1.45;padding:13px 0}
+#acciones button {color:var(--ink);border:1px solid #e8c986;box-shadow:0 3px #070514}
+#acciones #seguir {color:white;border-color:#ff8470}
+#acciones #pruebas {background:#27283d;color:#ffda8b}
+#acciones #opciones button {background:#f4c56f}
+#fiesta {position:absolute;inset:0;z-index:5;width:100%;height:100%;pointer-events:none}
+#veredicto {
+  position:absolute;inset:27% auto auto 5%;width:48%;text-align:center;z-index:5;
+  color:#fff1b1;transform:rotate(-6deg);text-shadow:0 4px 4px #1b101d;
+  animation:sello-final .84s cubic-bezier(.17,.82,.16,1.08) both
+}
+#veredicto small {font-size:3cqw;color:#ffcb54}
+#veredicto strong {
+  display:block;font:normal min(10cqw,14vh)/1.07 var(--fuente-titulo);
+  text-transform:uppercase;letter-spacing:-.02em;color:#ffdc76;
+  -webkit-text-stroke:.07em #301725;paint-order:stroke fill;
+  text-shadow:0 .06em #9c3d22,0 .1em #311520,0 .14em .22em #251332
+}
+#veredicto span {
+  display:inline-block;padding:.45em 1.6em;margin-top:1.2em;letter-spacing:2px;
+  font-size:clamp(12px,1.35cqw,20px);font-weight:800;color:#251625;background:#ffdd85;
+  text-shadow:none;text-transform:uppercase;box-shadow:3px 4px #321225
+}
+.ganado .puesto.principal {transform:translateX(calc(-50% + 24cqw))}
+.ganado #fondo {filter:brightness(.68) saturate(1.5)}
+.ganado #reparto:before {
+  content:'';position:absolute;inset:-120%;
+  background:repeating-conic-gradient(#ffbd3633 0deg 5deg,transparent 5deg 12deg);
+  animation:rayos-final 5s ease-out both
+}
+@keyframes sello-final {
+  0%,35% {opacity:0;transform:rotate(-15deg) scale(2.4)}
+  55% {opacity:1;transform:rotate(-6deg) scale(.9)}
+  73% {transform:rotate(-6deg) scale(1.06)}
+  100% {opacity:1;transform:rotate(-6deg)}
+}
+@keyframes rayos-final {from{transform:rotate(-22deg)}to{transform:rotate(20deg)}}
+@media (max-aspect-ratio: 1/1), (max-height:520px) and (orientation:landscape) {
+  .puesto {height:min(82%,112vw)}
+  .puesto.reaccion {opacity:0}
+  .duelo .puesto.principal,.ganado .puesto.principal {transform:translateX(-50%)}
+  #veredicto {inset:auto 0 8%;width:100%}
+  #veredicto strong {font-size:min(18cqw,10vh)}
+  #veredicto small {display:none}
+  #veredicto span {font-size:11px;margin-top:.7em}
+  .hud {inset:6px 2% auto;gap:4px;font-size:12px}
+  .hud div {padding:5px 8px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #sala *,#sala *:before {transition:none!important;animation:none!important}
+}
+
+/* Reflejo sobre el sello y golpe de cámara en la resolución. */
+#veredicto strong::after {
+  content:"";position:absolute;inset:23% 0 25%;
+  background:linear-gradient(110deg, transparent 38%, #fff8ccae 50%,transparent 62%);
+  background-size:320% 100%;opacity:0;pointer-events:none;
+  animation:brillo 780ms .9s ease-out
+}
+.ganado .hud {opacity:0;transition:opacity .4s}
+.ganado #fondo {animation:impacto .52s .44s ease-out}
+@keyframes brillo {
+  0% {background-position:100% 0;opacity:0}
+  40%,65% {opacity:.78}
+  100% {background-position:0 0;opacity:0}
+}
+@keyframes impacto {
+  0% {filter:brightness(1.7) saturate(1.3)}
+  100% {filter:brightness(.68) saturate(1.5)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .puesto.principal .figura {animation:acercamiento 5s ease-out both}
+  @keyframes acercamiento {
+    from {scale: .95}
+    to {scale: 1.015}
+  }
+}

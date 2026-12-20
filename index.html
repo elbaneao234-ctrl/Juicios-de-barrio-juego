@@ -1,109 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Juicios de Barrio</title>
-  <!-- ARTE/CSS: estilos del layout y de los efectos -->
+  <title>Juicio de Barrio</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/efectos.css">
+  <link rel="stylesheet" href="css/sala.css">
+  <link rel="stylesheet" href="css/portada.css">
+  <link rel="preload" href="assets/img/sala.png" as="image">
 </head>
 <body>
-
-<div id="app">
-
-  <!-- ============ Vista del juzgado (16:9) ============ -->
-  <div id="juzgado">
-
-    <!-- Escenario: fondo + personaje que habla (esto es lo que hace zoom) -->
+<header>
+  <strong><svg viewBox="0 0 42 36" aria-hidden="true"><path d="M21 3V31M10 32H32M6 9H36M9 10L2 23H16ZM33 10L26 23H40Z" fill="none" stroke="currentColor" stroke-width="3"/><path fill="currentColor" d="M1 22Q9 35 17 22M25 22Q33 35 41 22"/><circle cx="21" cy="8" r="5" fill="currentColor"/></svg> Juzgado de Barrio <b>N.º 7</b></strong>
+  <nav>
+    <button id="inicio" hidden>Menú</button>
+    <button id="sonido" aria-label="Silenciar sonido" title="Sonido"><svg viewBox="0 0 24 24"><path d="M3 9H7L13 4V20L7 15H3Z" fill="currentColor"/><path id="ondas" d="M16 8Q20 12 16 16M19 5Q26 12 19 19" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <button id="ayuda" aria-label="Cómo jugar" title="Cómo jugar">?</button>
+  </nav>
+</header>
+<main id="portada">
+  <section class="logo">
+    <h1>Juicio<span><i>de</i> Barrio</span></h1>
+    <div class="archivo">
+      <h2 id="elegir">Elige un expediente</h2>
+      <div id="casos" role="group" aria-labelledby="elegir"></div>
+      <button id="jugar" disabled>Empezar caso</button>
+      <button id="nuevo" hidden>Reiniciar caso</button>
+    </div>
+    <p class="ficcion">Comedia de ficción · Los hechos son inventados.</p>
+    <div id="error" role="alert"></div>
+  </section>
+</main>
+<main id="juzgado" hidden>
+  <div id="sala">
     <div id="escenario">
-      <div class="fondo">
-        <div class="pared"></div>
-        <div class="zocalo"></div>
-        <div class="letrero letrero-juzgado">Juzgado de Barrio nº 7</div>
-        <div class="letrero letrero-silencio">Silencio,<br>se está juzgando</div>
-        <!-- Balanza de la justicia (placeholder SVG) -->
-        <svg class="balanza" viewBox="0 0 120 120" aria-hidden="true">
-          <g stroke="#4e2d17" stroke-width="5" stroke-linecap="round" fill="none">
-            <path d="M60 14 V104 M36 108 H84 M18 34 H102"/>
-            <path d="M18 34 L6 70 M18 34 L30 70 M102 34 L90 70 M102 34 L114 70" stroke-width="2.5"/>
-          </g>
-          <path d="M4 70 H32 Q28 84 18 84 Q8 84 4 70Z M88 70 H116 Q112 84 102 84 Q92 84 88 70Z" fill="#ffd23f" stroke="#4e2d17" stroke-width="3"/>
-        </svg>
-      </div>
-      <!-- El JS inserta aquí la imagen del sprite o un placeholder SVG -->
-      <div id="personaje"></div>
+      <div id="fondo"></div>
+      <div id="reparto"></div>
       <div class="mesa"></div>
-    </div>
-
-    <!-- HUD: credibilidad, insignia de testimonio, título y ajustes -->
-    <div id="hud">
-      <div class="credibilidad">
-        <span class="hud-etiqueta">Credibilidad <b id="cred-texto">100%</b></span>
-        <div class="barra" role="progressbar" aria-label="Credibilidad" aria-valuemin="0" aria-valuemax="100">
-          <div id="barra-relleno" data-nivel="alta"></div>
-        </div>
-      </div>
-      <div id="insignia-testimonio" hidden>Testimonio</div>
-      <div class="hud-derecha">
-        <span id="titulo-caso"></span>
-        <button id="btn-sonido" class="mini" type="button" title="Activar o silenciar el sonido">🔊</button>
-        <button id="btn-reiniciar-hud" class="mini" type="button">Reiniciar caso</button>
+      <div id="veredicto" hidden>
+        <small>★　★　★</small><strong></strong><span></span>
       </div>
     </div>
-
-    <!-- Caja de diálogo (efecto máquina de escribir) -->
-    <div id="dialogo" aria-live="polite">
-      <div id="nombre"></div>
-      <p id="texto"></p>
-      <span id="indicador" hidden>▼</span>
+    <canvas id="fiesta" aria-hidden="true"></canvas>
+    <div class="hud">
+      <div>Credibilidad <b id="vida"></b><meter id="barra" min="0" max="100"></meter></div>
+      <div id="ronda"></div>
     </div>
-
-    <!-- Aviso temporal (p. ej. "esa prueba no sirve") -->
-    <div id="aviso" role="status"></div>
-
-    <!-- Pantalla de inicio -->
-    <div id="pantalla-inicio" class="pantalla">
-      <h1 id="inicio-titulo">Juicios de Barrio</h1>
-      <p>Defiende a tu cliente. Cuando un testigo se contradiga,<br>abre las pruebas y presenta la correcta. Cada fallo cuesta credibilidad.</p>
-      <button id="btn-empezar" class="btn btn-grande" type="button" disabled>Cargando caso…</button>
-      <p id="inicio-msg" class="mensaje-error"></p>
-    </div>
-
-    <!-- Pantalla de fin (victoria / derrota) -->
-    <div id="pantalla-fin" class="pantalla" hidden>
-      <h1 id="fin-titulo"></h1>
-      <p id="fin-texto"></p>
-      <button id="btn-reiniciar-fin" class="btn btn-grande" type="button">Reiniciar caso</button>
-    </div>
-
-    <!-- Capas de efectos (las anima efectos.css, las dispara ui.js) -->
-    <div id="flash" class="flash"></div>
-    <div id="cartel" class="cartel"><span></span></div>
+    <div id="aviso" role="status" hidden></div>
   </div>
-
-  <!-- Botones de acción -->
-  <div id="acciones">
-    <button id="btn-siguiente" class="btn" type="button">Siguiente ▶</button>
-    <button id="btn-pruebas" class="btn btn-secundario" type="button">Pruebas 🧾</button>
-    <button id="btn-objecion" class="btn btn-peligro" type="button" hidden>¡Objeción!</button>
-  </div>
-</div>
-
-<!-- Modal de pruebas -->
-<div id="modal-pruebas" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
-  <div class="modal-panel">
-    <h2 id="modal-titulo">Pruebas</h2>
-    <p id="modal-ayuda"></p>
-    <div id="lista-pruebas" class="lista-pruebas"></div>
-    <div class="modal-pie">
-      <button id="btn-cerrar-pruebas" class="btn btn-secundario" type="button">Cerrar</button>
-      <button id="btn-presentar" class="btn btn-peligro" type="button" disabled>Presentar prueba</button>
+  <section id="panel">
+    <div id="nombre"></div>
+    <div id="texto" aria-live="off"></div>
+    <div id="acciones">
+      <button id="pruebas">Pruebas</button>
+      <button id="pista" hidden>Pista</button>
+      <div id="opciones"></div>
+      <button id="atras" hidden aria-label="Declaración anterior">←</button>
+      <button id="seguir">Siguiente →</button>
     </div>
-  </div>
-</div>
-
-<!-- Módulos ES: abrir con Live Server (no con doble clic) -->
+  </section>
+  <div id="flash" class="flash"></div>
+  <div id="cartel" class="cartel"><span></span></div>
+</main>
+<dialog id="modal">
+  <form method="dialog"><button aria-label="Cerrar">×</button></form>
+  <h2 id="titulo"></h2>
+  <p id="detalle"></p>
+  <div id="lista"></div>
+  <p id="descripcion"></p>
+  <button id="presentar" hidden>Presentar prueba</button>
+</dialog>
 <script type="module" src="js/main.js"></script>
-</body>
-</html>
+</body></html>

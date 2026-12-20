@@ -1,0 +1,149 @@
+[
+  {
+    "id": "juez",
+    "nombre": "Juez Anselmo",
+    "voz": "grave",
+    "paleta": {
+      "ropa": "#282442",
+      "pelo": "#ededed",
+      "extra": "peluca"
+    },
+    "sprites": {},
+    "posicion": 0,
+    "atlas": "tribunal.png",
+    "planos": {
+      "neutro": 1,
+      "sorprendido": 4,
+      "enfadado": 4,
+      "contento": 1
+    }
+  },
+  {
+    "id": "defensa",
+    "nombre": "Lola · Defensa",
+    "voz": 235,
+    "paleta": {
+      "ropa": "#2773dc",
+      "pelo": "#552534",
+      "extra": "corbata"
+    },
+    "sprites": {},
+    "posicion": -1,
+    "atlas": "tribunal.png",
+    "planos": {
+      "neutro": 0,
+      "enfadada": 0,
+      "triunfante": 3
+    }
+  },
+  {
+    "id": "fiscal",
+    "nombre": "Fiscal Rebollo",
+    "voz": "agudo",
+    "paleta": {
+      "ropa": "#872e76",
+      "pelo": "#26182c",
+      "extra": "gafas"
+    },
+    "sprites": {},
+    "posicion": 1,
+    "atlas": "tribunal.png",
+    "planos": {
+      "neutro": 2,
+      "sonriente": 2,
+      "asustado": 5
+    }
+  },
+  {
+    "id": "paco",
+    "nombre": "Paco · 2.º B",
+    "voz": "nervioso",
+    "paleta": {
+      "ropa": "#20a78f",
+      "pelo": "#302333",
+      "extra": "gorra"
+    },
+    "sprites": {},
+    "posicion": -0.55,
+    "atlas": "vecinos.png",
+    "planos": {
+      "neutro": 0,
+      "asustado": 5,
+      "feliz": 3
+    }
+  },
+  {
+    "id": "testigo",
+    "nombre": "Manolo · 4.º A",
+    "voz": 155,
+    "paleta": {
+      "ropa": "#f68531",
+      "pelo": "#6b3423",
+      "extra": "bigote"
+    },
+    "sprites": {},
+    "posicion": 0.55,
+    "atlas": "vecinos.png",
+    "planos": {
+      "neutro": 1,
+      "seguro": 1,
+      "asustado": 2,
+      "nervioso": 4,
+      "sudando": 4
+    }
+  },
+  {
+    "id": "carlos",
+    "nombre": "Carlos",
+    "voz": 168,
+    "posicion": 0.75,
+    "paleta": {
+      "ropa": "#9bbed5",
+      "pelo": "#352924",
+      "extra": "ninguno"
+    },
+    "sprites": {},
+    "atlas": "instituto.png",
+    "planos": {
+      "neutro": 0,
+      "seguro": 0,
+      "nervioso": 3
+    }
+  },
+  {
+    "id": "luis",
+    "nombre": "Luis",
+    "voz": 122,
+    "posicion": -0.7,
+    "paleta": {
+      "ropa": "#253c62",
+      "pelo": "#352924",
+      "extra": "ninguno"
+    },
+    "sprites": {},
+    "atlas": "instituto.png",
+    "planos": {
+      "neutro": 1,
+      "serio": 1,
+      "feliz": 4
+    }
+  },
+  {
+    "id": "alvaro",
+    "nombre": "Álvaro",
+    "voz": 290,
+    "posicion": -0.9,
+    "paleta": {
+      "ropa": "#285044",
+      "pelo": "#352924",
+      "extra": "gafas"
+    },
+    "sprites": {},
+    "atlas": "instituto.png",
+    "planos": {
+      "neutro": 5,
+      "serio": 5,
+      "feliz": 2
+    }
+  }
+]

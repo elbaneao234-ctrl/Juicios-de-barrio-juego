@@ -1,0 +1,537 @@
+{
+  "id": "caso1",
+  "titulo": "El táper de las tres",
+  "version": 1,
+  "config": {
+    "credibilidad_max": 100,
+    "penalizacion": 25,
+    "escena_inicial": "e01",
+    "escena_derrota": "derrota"
+  },
+  "pruebas": [
+    {
+      "id": "karaoke",
+      "nombre": "Dúo de madrugada",
+      "icono": "🎤",
+      "descripcion": "Vídeo en directo del polideportivo, a 40 minutos del portal. De 02:56 a 03:08 Paco canta sin salir de plano. Su compañero es una fregona con gafas."
+    },
+    {
+      "id": "galleta",
+      "nombre": "Media galleta canina",
+      "icono": "🦴",
+      "descripcion": "Chispa se comió la otra mitad durante la recogida de pruebas. Esta mitad tiene un mordisco más pequeño. El fiscal evita el contacto visual."
+    },
+    {
+      "id": "reglas",
+      "nombre": "Estatutos del bloque",
+      "icono": "📕",
+      "descripcion": "Art. 8. Queda prohibido sacudir alfombras con vecinos debajo. Art. 9. El presidente no podrá nombrarse a sí mismo presidente vitalicio otra vez."
+    },
+    {
+      "id": "taper",
+      "nombre": "Táper precintado",
+      "icono": "🥡",
+      "descripcion": "Recogido a las 03:13 en el felpudo del bajo. Plástico opaco. Precinto R-7 intacto. Huele a tomate por fuera."
+    },
+    {
+      "id": "video",
+      "nombre": "Cámara del portal",
+      "icono": "📹",
+      "oculta": true,
+      "descripcion": "03:12. Manolo baja al portal en pijama de ranas, deposita el táper en el felpudo y hace una reverencia. Se le ve la cara al saludar a la cámara."
+    }
+  ],
+  "escenas": [
+    {
+      "id": "e01",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "emocion": "neutro",
+      "texto": "Se abre la sesión del Juzgado de Barrio número 7. Silencio en la sala, y el del fondo que baje el volumen del partido: aquí se viene a impartir justicia y a terminar antes de las dos.",
+      "efecto": "golpe",
+      "apertura": true
+    },
+    {
+      "id": "e02",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "emocion": "neutro",
+      "texto": "Paco, del segundo B, está acusado de robar las albóndigas de doña Remedios. La denunciante ha pedido declarar por videollamada. De momento solo vemos una oreja."
+    },
+    {
+      "id": "e03",
+      "tipo": "dialogo",
+      "personaje": "fiscal",
+      "emocion": "sonriente",
+      "texto": "A las tres en punto, Paco se llevó el táper del felpudo del bajo. Doce albóndigas. Dos raciones. Una familia que hoy ha tenido que improvisar unos macarrones.",
+      "reaccion": {
+        "personaje": "defensa",
+        "emocion": "neutro"
+      }
+    },
+    {
+      "id": "e04",
+      "tipo": "dialogo",
+      "personaje": "defensa",
+      "emocion": "enfadada",
+      "texto": "Mi cliente tiene una coartada. Les advierto que escucharla entera podría constituir un segundo delito.",
+      "efecto": "protesto",
+      "reaccion": {
+        "personaje": "fiscal",
+        "emocion": "neutro"
+      }
+    },
+    {
+      "id": "e05",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "emocion": "neutro",
+      "texto": "Que hable el acusado. Y que sea breve, que el menú del día de Casa Pepe no espera."
+    },
+    {
+      "id": "e06",
+      "tipo": "dialogo",
+      "personaje": "paco",
+      "emocion": "neutro",
+      "texto": "Me apunté al karaoke de resistencia del polideportivo. Mi dúo se puso malo y tuve que improvisar. ¿Han traído a la fregona? Le dije que vendríamos juntos.",
+      "cambio": {
+        "en": 65,
+        "emocion": "feliz"
+      },
+      "reaccion": {
+        "personaje": "fiscal",
+        "emocion": "neutro"
+      }
+    },
+    {
+      "id": "e07",
+      "tipo": "dialogo",
+      "personaje": "fiscal",
+      "emocion": "sonriente",
+      "texto": "¡Exactamente lo que diría un ladrón de albóndigas! Señoría, pido que declare el único testigo: Manolo, del 4ºA, presidente de la comunidad y vigilante honorario de balcones.",
+      "reaccion": {
+        "personaje": "defensa",
+        "emocion": "neutro"
+      }
+    },
+    {
+      "id": "e08",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "emocion": "neutro",
+      "texto": "Que pase el testigo. Y que alguien explique por qué la defensa trae una carpeta con una galleta mordida."
+    },
+    {
+      "id": "e09",
+      "tipo": "dialogo",
+      "personaje": "defensa",
+      "emocion": "enfadada",
+      "texto": "Es de Chispa, el perro de Remedios. Fue el primero en llegar al lugar de los hechos. Y el primero en lamerlo.",
+      "reaccion": {
+        "personaje": "fiscal",
+        "emocion": "neutro"
+      }
+    },
+    {
+      "id": "estrategia",
+      "tipo": "decision",
+      "personaje": "defensa",
+      "texto": "Antes de llamar al testigo, ¿qué hacemos con la galleta?",
+      "opciones": [
+        {
+          "texto": "Llamar a Chispa a declarar",
+          "activar": "perro",
+          "ir_a_escena": "ladrido"
+        },
+        {
+          "texto": "Guardarla como prueba",
+          "ir_a_escena": "bolsillo"
+        }
+      ],
+      "reaccion": {
+        "personaje": "fiscal",
+        "emocion": "neutro"
+      }
+    },
+    {
+      "id": "ladrido",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "texto": "Que conste en acta que el testigo ha señalado al fiscal. Corrijo. Al bocadillo del fiscal. Retiren al testigo.",
+      "ir_a_escena": "e10"
+    },
+    {
+      "id": "bolsillo",
+      "tipo": "dialogo",
+      "personaje": "fiscal",
+      "texto": "¿Podría guardarla en otro sitio? Llevo veinte minutos con un perro sentado en mi zapato.",
+      "ir_a_escena": "e10",
+      "reaccion": {
+        "personaje": "defensa",
+        "emocion": "neutro"
+      }
+    },
+    {
+      "id": "e10",
+      "tipo": "dialogo",
+      "personaje": "testigo",
+      "emocion": "seguro",
+      "texto": "¡Presente! Manolo Jiménez, del 4ºA, presidente de la comunidad, regador oficial de geranios y testigo de todo lo que pasa en ese portal.",
+      "reaccion": {
+        "personaje": "defensa",
+        "emocion": "neutro"
+      }
+    },
+    {
+      "id": "e11",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "emocion": "neutro",
+      "texto": "Señor Manolo, acérquese al micro. Eso es una lámpara. El otro. Bien. Defensa, revise cada frase y presente la prueba que la contradiga."
+    },
+    {
+      "id": "ronda1",
+      "tipo": "testimonio",
+      "titulo": "El avistamiento",
+      "personaje": "testigo",
+      "emocion": "seguro",
+      "fallo": "Eso no sitúa a Paco en otro sitio. El juez se quita un auricular.",
+      "pista": "Compara las tres en punto con el horario de la actuación.",
+      "declaraciones": [
+        {
+          "id": "t1_1",
+          "texto": "Juro por mi regadera que declararé toda la verdad, solo la verdad y lo que se alcanza a ver desde un cuarto piso."
+        },
+        {
+          "id": "t1_2",
+          "texto": "A las tres en punto vi a Paco saliendo del portal con el táper de Doña Remedios.",
+          "contradiccion": {
+            "prueba_id": "karaoke",
+            "ir_a_escena": "r1_1",
+            "fallo": "Esa prueba no desmonta esta frase. El fiscal ya está ensayando su sonrisa de victoria."
+          }
+        },
+        {
+          "id": "t1_3",
+          "texto": "Mis geranios, por cierto, están preciosos esta temporada. Los riego todas las noches."
+        }
+      ],
+      "reaccion": {
+        "personaje": "defensa",
+        "emocion": "neutro"
+      }
+    },
+    {
+      "id": "r1_1",
+      "tipo": "dialogo",
+      "personaje": "testigo",
+      "emocion": "asustado",
+      "texto": "¿Ese del vídeo es Paco? ¡Si el polideportivo está a cuarenta minutos de aquí! Un momento. ¿La fregona lleva mis gafas?",
+      "efecto": "zoom",
+      "reaccion": {
+        "personaje": "defensa",
+        "emocion": "neutro"
+      }
+    },
+    {
+      "id": "r1_2",
+      "tipo": "dialogo",
+      "personaje": "defensa",
+      "emocion": "triunfante",
+      "texto": "Grabación continua desde las 02:56 hasta las 03:08. A las tres, justo cuando dice haberlo visto en el portal, Paco estaba intentando llegar al agudo.",
+      "efecto": "flash",
+      "reaccion": {
+        "personaje": "testigo",
+        "emocion": "sudando"
+      }
+    },
+    {
+      "id": "r1_3",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "emocion": "sorprendido",
+      "texto": "El tribunal ha escuchado el agudo. Se acepta la coartada y se ruega que nadie vuelva a darle al play."
+    },
+    {
+      "id": "r1_4",
+      "tipo": "dialogo",
+      "personaje": "testigo",
+      "emocion": "sudando",
+      "texto": "Bueno, igual no era Paco. A esas horas, sin gafas, cualquiera parece Paco. El martes saludé a un contenedor. Tampoco me devolvió el saludo.",
+      "reaccion": {
+        "personaje": "defensa",
+        "emocion": "neutro"
+      }
+    },
+    {
+      "id": "r1_5",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "emocion": "neutro",
+      "texto": "Acaba de llegar el vídeo del portal. Lo ha enviado la administradora después de seis buenos días, tres rosas con purpurina y una receta para el colesterol.",
+      "efecto": "momento",
+      "revelar": [
+        "video"
+      ]
+    },
+    {
+      "id": "r1_6",
+      "tipo": "dialogo",
+      "personaje": "defensa",
+      "emocion": "enfadada",
+      "texto": "Lo añado al expediente. Señor Manolo, repasemos qué hizo usted después de apartarse del balcón.",
+      "reaccion": {
+        "personaje": "testigo",
+        "emocion": "sudando"
+      }
+    },
+    {
+      "id": "ronda2",
+      "tipo": "testimonio",
+      "titulo": "La coartada de Manolo",
+      "personaje": "testigo",
+      "emocion": "seguro",
+      "fallo": "El juez pide algo que muestre dónde estuvo Manolo.",
+      "pista": "¿Quién aparece en el portal después de las tres?",
+      "declaraciones": [
+        {
+          "id": "t2_1",
+          "texto": "A las tres cerré la persiana. Despacito, para no despertar a los vecinos. El último tramo se cae solo."
+        },
+        {
+          "id": "t2_3",
+          "texto": "A las tres y cuarto ya estaba en la cama, con mi pijama de ranas. Es de entretiempo."
+        },
+        {
+          "id": "t2_2",
+          "texto": "Y desde las tres hasta que vino la policía a las cuatro no pisé el portal ni una sola vez.",
+          "contradiccion": {
+            "prueba_id": "video",
+            "ir_a_escena": "r2_1",
+            "fallo": "Esa prueba no desmonta esta frase. El fiscal ya está ensayando su sonrisa de victoria."
+          }
+        }
+      ],
+      "reaccion": {
+        "personaje": "defensa",
+        "emocion": "neutro"
+      }
+    },
+    {
+      "id": "r2_1",
+      "tipo": "dialogo",
+      "personaje": "testigo",
+      "emocion": "asustado",
+      "texto": "¿A las 03:12? ¡Ese pijama de ranas es de mi cuñado! Yo... yo no sé quién es ese hombre tan educado con los felpudos.",
+      "efecto": "zoom",
+      "reaccion": {
+        "personaje": "defensa",
+        "emocion": "neutro"
+      }
+    },
+    {
+      "id": "r2_2",
+      "tipo": "dialogo",
+      "personaje": "defensa",
+      "emocion": "triunfante",
+      "texto": "La cámara lo grabó dejando el táper en el felpudo y haciendo una reverencia. ¿También le presta a su cuñado el bigote?",
+      "efecto": "flash",
+      "reaccion": {
+        "personaje": "testigo",
+        "emocion": "sudando"
+      }
+    },
+    {
+      "id": "r2_3",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "emocion": "enfadado",
+      "texto": "Testigo, ¿se está usted quedando con el juzgado? Porque el juzgado no se deja.",
+      "efecto": "golpe"
+    },
+    {
+      "id": "r2_4",
+      "tipo": "dialogo",
+      "personaje": "testigo",
+      "emocion": "sudando",
+      "texto": "¡Vale! A las 03:12 bajé a devolverlo. Remedios me lo dejó anoche para que lo guardara en mi nevera. La suya está llena de imanes y no cierra.",
+      "reaccion": {
+        "personaje": "defensa",
+        "emocion": "neutro"
+      }
+    },
+    {
+      "id": "r2_5",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "emocion": "sorprendido",
+      "texto": "Vamos a abrirlo. Que conste en acta que el precinto está intacto. Y que el fiscal ya tenía preparado un tenedor."
+    },
+    {
+      "id": "r2_6",
+      "tipo": "dialogo",
+      "personaje": "defensa",
+      "emocion": "enfadada",
+      "texto": "Hay un papel doblado en cuatro. Y un registro de la envasadora de Remedios. Señor Manolo, antes de leerlo, díganos qué llevaba usted ahí dentro.",
+      "esGiro": true,
+      "actualizar": {
+        "taper": "Precinto R-7 intacto hasta la apertura en sala. A las 22:00, la envasadora registró 184 g al sellarlo. Hoy, con solo la nota dentro, pesa 184 g. Ni rastro de salsa."
+      },
+      "reaccion": {
+        "personaje": "testigo",
+        "emocion": "sudando"
+      }
+    },
+    {
+      "id": "ronda3",
+      "tipo": "testimonio",
+      "titulo": "El contenido",
+      "personaje": "testigo",
+      "emocion": "seguro",
+      "fallo": "Eso no demuestra qué había dentro del táper.",
+      "pista": "Compara los dos pesos de la ficha actualizada. ¿Cuánto pesaban las doce albóndigas?",
+      "declaraciones": [
+        {
+          "id": "t3_2",
+          "texto": "Lo que sí puedo asegurar es que al bajar llevaba doce albóndigas dentro. ¡Hasta olía a tomate!",
+          "contradiccion": {
+            "prueba_id": "taper",
+            "ir_a_escena": "r3_1",
+            "fallo": "Esa prueba no desmonta esta frase. El fiscal ya está ensayando su sonrisa de victoria."
+          }
+        },
+        {
+          "id": "t3_1",
+          "texto": "Reconozco ese precinto. Lo puso Remedios a las diez de la noche. Seguía intacto cuando dejé el táper en el portal."
+        },
+        {
+          "id": "t3_3",
+          "texto": "Al dejarlo hice una reverencia. La cámara tiene micrófono y no quería molestar diciendo buenas noches."
+        }
+      ],
+      "reaccion": {
+        "personaje": "defensa",
+        "emocion": "neutro"
+      }
+    },
+    {
+      "id": "r3_1",
+      "tipo": "dialogo",
+      "personaje": "testigo",
+      "emocion": "asustado",
+      "texto": "¿Vacío desde las diez? Entonces… ¿he pasado cinco horas vigilando un recipiente de aire?",
+      "efecto": "zoom",
+      "reaccion": {
+        "personaje": "defensa",
+        "emocion": "neutro"
+      }
+    },
+    {
+      "id": "r3_2",
+      "tipo": "dialogo",
+      "personaje": "defensa",
+      "emocion": "triunfante",
+      "texto": "La nota dice «Manolo, me he comido las doce. Con pan. A ver si así dejas de contarle al bloque lo que ceno». Firmado, Remedios.",
+      "efecto": "flash",
+      "reaccion": {
+        "personaje": "testigo",
+        "emocion": "sudando"
+      }
+    },
+    {
+      "id": "r3_3",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "emocion": "sorprendido",
+      "texto": "Una cosa. Si el recipiente estaba vacío y sellado, ¿de dónde salía ese olor a tomate?"
+    },
+    {
+      "id": "r3_4",
+      "tipo": "dialogo",
+      "personaje": "testigo",
+      "emocion": "sudando",
+      "texto": "De… de mi pijama. Cené espaguetis en el sofá. Una de las ranas tiene una mancha aquí que parece Portugal.",
+      "cambio": {
+        "en": 26,
+        "emocion": "asustado"
+      },
+      "reaccion": {
+        "personaje": "defensa",
+        "emocion": "neutro"
+      }
+    },
+    {
+      "id": "r3_5",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "emocion": "enfadado",
+      "texto": "¿Y por qué denunció usted a Paco en el grupo de vecinos antes de preguntarle a Remedios?",
+      "efecto": "golpe"
+    },
+    {
+      "id": "r3_6",
+      "tipo": "dialogo",
+      "personaje": "testigo",
+      "emocion": "asustado",
+      "texto": "Iba a escribir «Paco ha robado las albóndigas» con interrogantes. Pero en el móvil nuevo no encuentro los signos. Y luego ya tenía diecisiete pulgares arriba.",
+      "reaccion": {
+        "personaje": "defensa",
+        "emocion": "neutro"
+      }
+    },
+    {
+      "id": "r3_7",
+      "tipo": "dialogo",
+      "personaje": "fiscal",
+      "emocion": "asustado",
+      "texto": "Señoría, doña Remedios ha conseguido girar el móvil. Nos está haciendo un gesto que, por respeto a la sala, interpretaré como una retirada de la denuncia.",
+      "reaccion": {
+        "personaje": "defensa",
+        "emocion": "neutro"
+      }
+    },
+    {
+      "id": "r3_8",
+      "tipo": "dialogo",
+      "personaje": "defensa",
+      "emocion": "triunfante",
+      "texto": "Solicito la absolución de Paco y la devolución inmediata de las gafas. La fregona ha encontrado unas lentillas.",
+      "reaccion": {
+        "personaje": "testigo",
+        "emocion": "sudando"
+      }
+    },
+    {
+      "id": "honores",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "texto": "Antes del fallo, el tribunal agradece a Chispa sus servicios. Es el único testigo que ha soltado la prueba cuando se le ha pedido.",
+      "ir_a_escena": "r3_9",
+      "si": "perro"
+    },
+    {
+      "id": "r3_9",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "emocion": "contento",
+      "texto": "¡Absuelto! Manolo deberá rectificar en el grupo de vecinos. Por escrito. Como mande otro audio de ocho minutos, reabrimos el caso.",
+      "efecto": "golpe"
+    },
+    {
+      "id": "final",
+      "tipo": "victoria",
+      "personaje": "paco",
+      "emocion": "feliz",
+      "texto": "Paco sale libre. A las 14:02, Manolo escribe «Paco es inocente?». Por fin ha encontrado la interrogación.",
+      "veredicto": "¡Absuelto!"
+    },
+    {
+      "id": "derrota",
+      "tipo": "derrota",
+      "personaje": "juez",
+      "emocion": "enfadado",
+      "texto": "Paco tendrá que fregar los táperes del bloque durante un año. La fregona ha pedido un abogado distinto.",
+      "efecto": "golpe"
+    }
+  ]
+}

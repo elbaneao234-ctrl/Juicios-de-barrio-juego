@@ -19,7 +19,7 @@ export function desbloquear() {
       maestro.gain.value = silenciado ? 0 : 0.7;
       maestro.connect(ctx.destination);
     }
-    if (ctx.state === 'suspended') ctx.resume();
+    if (ctx.state === 'suspended') ctx.resume().catch(err => console.warn("[audio]", err));
   } catch (err) {
     console.warn('[audio] No se pudo iniciar el audio:', err);
   }
@@ -71,7 +71,7 @@ function ruido({ dur = 0.2, vol = 0.3, filtro = 1200, t0 = 0 }) {
 }
 
 /* ---------- Voces de personaje ----------
-   El campo "tonoVoz" del JSON elige una de estas voces.
+   El campo "voz" del JSON elige una de estas voces.
    Puedes inventar nombres nuevos: si no existen aquí, se genera una voz
    estable a partir del nombre. También vale un número (frecuencia en Hz). */
 const VOCES = {
@@ -84,7 +84,7 @@ const VOCES = {
 
 function resolverVoz(tonoVoz) {
   if (typeof tonoVoz === 'number') return { f: tonoVoz, tipo: 'square', vol: 0.06, var: 0.12 };
-  if (VOCES[tonoVoz]) return VOCES[tonoVoz];
+  if (Object.hasOwn(VOCES,tonoVoz)) return VOCES[tonoVoz];
   let h = 0;
   for (const c of String(tonoVoz)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   return { f: 120 + (h % 480), tipo: ['square', 'triangle', 'sawtooth'][h % 3], vol: 0.06, var: 0.2 };
@@ -120,12 +120,30 @@ export function error() {
   tono({ f: 160, f2: 70, dur: 0.35, tipo: 'sawtooth', vol: 0.15, t0: 0.22 });
 }
 
+export function barrido() {
+  ruido({dur:.18,vol:.07,filtro:1150})
+}
+
 export function victoria() {
-  [523, 659, 784, 1047].forEach((f, i) =>
-    tono({ f, dur: i === 3 ? 0.5 : 0.14, tipo: 'square', vol: 0.12, t0: i * 0.13 }));
+  // El acorde entra cuando el veredicto cae en pantalla.
+  ;[392,523,659,784,1047,988,1175,1319].forEach((f,i) => {
+    const t0 = [0,.11,.22,.33,.46,.88,1.02,1.18][i]
+    tono({f,t0,dur:i===7 ? 1.3 : .41,tipo:'triangle',vol:.23})
+    tono({f:f/2,t0,dur:.32,tipo:'square',vol:.045})
+  })
+  for (const t0 of [.46,1.18]) {
+    ruido({dur:.48,filtro:4100,vol:.14,t0})
+    tono({f:155,f2:43,dur:.4,tipo:'sine',vol:.36,t0})
+    for (const f of [262,330,392,523]) tono({f,dur:1.55,t0,vol:.09,tipo:'triangle'})
+  }
+  for (let i=0;i<12;i++) tono({f:[1047,1319,1568,2093][i%4],t0:1.25+i*.075,dur:.4,vol:.046,tipo:'sine'})
 }
 
 export function derrota() {
   [392, 370, 349, 262].forEach((f, i) =>
     tono({ f, dur: i === 3 ? 0.7 : 0.2, tipo: 'triangle', vol: 0.18, t0: i * 0.22 }));
+}
+
+export function acierto() {
+  ;[494,740,988].forEach((f,i) => tono({f, tipo:'triangle', vol:0.22, dur:0.28, t0:0.32 + i*0.09}))
 }

@@ -1,0 +1,87 @@
+:root {--oro:#f0bb70;--tinta:#071725;--papel:#fff2d6}
+body {background:var(--tinta)}
+header {background:#081725;border-bottom:1px solid #efb66550}
+header b,header strong svg {color:var(--oro)}
+body:has(#portada:not([hidden])) header {
+  position:absolute;inset:0 0 auto;border:0;background:linear-gradient(#04111cd9,transparent);padding-top:2.5vh
+}
+nav button {background:#08172596;color:var(--papel);border:1px solid #fff1d2b0}
+#portada {
+  display:flex;align-items:center;min-height:100dvh;position:relative;isolation:isolate;overflow:hidden;
+  color:var(--papel);background:#071521
+}
+#portada:before,#portada:after {content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+#portada:before {
+  background:url(../assets/img/cartel.png) 64% center/cover no-repeat;
+  transform-origin:65% 43%;animation:foco 1.8s ease-out both
+}
+#portada:after {background:linear-gradient(90deg,#061522e6,#0515239e 28%,transparent 55%),linear-gradient(0deg,#060e1a9c,transparent 28%)}
+.logo {margin-left:7vw;width:min(36vw,500px);padding:11vh 0 5vh}
+h1 {
+  font:700 min(9.2vw,15vh,141px)/.86 Georgia,serif;text-transform:uppercase;
+  letter-spacing:-.055em;text-shadow:0 5px 16px #041220;white-space:nowrap
+}
+h1 span {display:block;font-size:.742em;letter-spacing:-.052em;color:var(--oro);margin-top:.09em}
+h1 i {font-size:.58em;text-transform:lowercase;letter-spacing:-.065em;font-weight:400}
+.archivo {margin-top:clamp(34px,7vh,80px);max-width:440px}
+.archivo h2 {font:700 12px "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.23em;color:var(--oro);display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.archivo h2:after {content:"";flex:1;height:1px;background:linear-gradient(90deg,#efbf70a8,transparent)}
+#casos {display:grid;gap:8px;max-height:34vh;overflow-y:auto;padding-top:3px}
+.archivo button {
+  width:100%;border-radius:3px;box-shadow:none;background:#091b2bd9;border:1px solid #aeb8c353;
+  color:#e4e6e9;transition:background .22s,color .22s,transform .22s
+}
+#casos button {display:flex;align-items:center;gap:14px;text-align:left;padding:.75em 1em;font-size:clamp(16px,1.45vw,22px);font-weight:600}
+#casos button:before {content:attr(data-numero);font:italic 1.1em Georgia,serif;color:#b6bcc3;border-right:1px solid #fff3;padding-right:14px}
+#casos button[aria-pressed=true] {
+  border-color:#e6b16b;box-shadow:inset 4px 0 #f4be76;color:#fff4db;
+  background:linear-gradient(100deg,#754022d9,#201d24f0)
+}
+#casos button[aria-pressed=true]:after {content:'◆';margin-left:auto;font-size:12px;color:#ffd691}
+#casos button[aria-pressed=true]:before {color:#ffd691}
+#casos button:hover {background-color:#29425a}
+#casos button:focus-visible {outline-offset:-4px}
+#jugar {margin-top:18px;background:linear-gradient(115deg,#ffd998,#e7a655);border:1px solid #ffe3a2;color:#1d1920;letter-spacing:.08em;text-transform:uppercase;padding:1em;font-size:16px}
+#jugar:after {content:'→';padding-left:12px;font-size:1.15em}
+#nuevo {margin-top:9px;font-size:14px}
+.ficcion {font-size:13px;color:#dacfc2;margin-top:18px;text-shadow:0 1px 3px #000}
+#error {color:var(--tinta)}
+@keyframes foco {from{transform:scale(1.05);opacity:.55}to{transform:none;opacity:1}}
+
+/* La caja mantiene su altura mientras se escribe cada intervención. */
+#panel {background:linear-gradient(115deg,#102638,#071622 75%);border-color:#eabd82}
+#nombre {
+  background:linear-gradient(105deg,#6e301e,#48232a);color:#fff3d4;transform:none;
+  padding:7px 25px;border:1px solid #efbd79;border-radius:3px;font-size:16px;
+  box-shadow:0 4px 14px #0004;letter-spacing:.025em
+}
+#nombre:before {content:'◆';font-size:.65em;color:var(--oro);vertical-align:middle;margin-right:12px}
+#texto {font-family:Georgia,serif;font-size:clamp(20px,1.72vw,27px);min-height:5.4em;line-height:1.4;padding:12px 0 14px;color:#fff4de}
+#acciones {border-top:1px solid #e8c98630;padding-top:12px}
+#acciones button,#acciones #pruebas {border-radius:4px;background:#142b3c;color:#fff0d6;border:1px solid #99846b;box-shadow:none}
+#acciones #opciones button,#acciones #seguir {background:#f1bf79;color:#171c28;border-color:#ffe3a2}
+#acciones button:hover {filter:brightness(1.22)}
+@media(max-aspect-ratio: 6/5) {
+  #portada {align-items:flex-end}
+  #portada:before {bottom:auto;height:56dvh;background-position:87% top}
+  #portada:after {background:linear-gradient(transparent 25dvh,#071521 55dvh)}
+  .logo {padding:clamp(180px,34dvh,520px) 0 4vh;width:min(89%,460px);margin:0 auto}
+  h1 {font-size:min(19vw,10vh);text-align:center}
+  .archivo {margin:3.5vh auto 0}
+  .ficcion {font-size:12px;text-align:center;margin-top:13px}
+  #jugar {margin-top:12px;padding:.85em}
+}
+@media(max-height:560px) and (orientation:landscape) {
+  .logo {padding:60px 0 18px;width:43vw;margin-left:4vw}
+  h1 {font-size:13vh}
+  h1 span {display:inline;margin-left:.18em}
+  .archivo {margin-top:18px}
+  #casos button,#jugar {font-size:14px;padding:.57em}
+  #jugar,.ficcion {margin-top:8px}
+}
+@media(max-width:680px),(max-height:520px) {
+  #texto {font-size:18px;min-height:6.7em;padding:8px 0}
+  #nombre {font-size:14px;padding:5px 14px}
+  #acciones {padding-top:8px}
+}
+@media(prefers-reduced-motion:reduce){#portada:before{animation:none}}

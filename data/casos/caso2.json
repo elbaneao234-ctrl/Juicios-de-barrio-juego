@@ -1,0 +1,582 @@
+{
+  "id": "caso2",
+  "titulo": "La baja de Carlos",
+  "version": 1,
+  "config": {
+    "credibilidad_max": 100,
+    "penalizacion": 25,
+    "escena_inicial": "apertura",
+    "escena_derrota": "derrota"
+  },
+  "pruebas": [
+    {
+      "id": "parte",
+      "nombre": "Parte del conserje",
+      "icono": "📋",
+      "descripcion": "Pabellón B. El golpe se oye a las 10:17 en el registro de megafonía. El conserje llegó un minuto después. No vio a nadie empujar a Carlos."
+    },
+    {
+      "id": "horario",
+      "nombre": "Horario del lunes",
+      "icono": "🗓️",
+      "descripcion": "10:00–10:55. Luis tiene clase con 1SMD en el pabellón A. Carlos está convocado a las 10:20 en el B para poner la recuperación. El horario no acredita asistencia."
+    },
+    {
+      "id": "clase",
+      "nombre": "Grabación de 1SMD",
+      "icono": "🖥️",
+      "descripcion": "Vídeo continuo de 10:10 a 10:25. Luis aparece en todo momento en la pizarra del pabellón A. A las 10:17 señala el navegador mientras un alumno cierra la ventana."
+    },
+    {
+      "id": "radio",
+      "nombre": "Radio del instituto",
+      "icono": "🎙️",
+      "descripcion": "Retransmisión en vídeo desde la biblioteca, en un edificio distinto. Álvaro está en plano sin cortes de 10:12 a 10:22. A las 10:17 reacciona al golpe que se oye por megafonía.",
+      "oculta": true
+    },
+    {
+      "id": "correo",
+      "nombre": "Correo de Carlos",
+      "icono": "✉️",
+      "descripcion": "Asunto «Por si mañana me pasa algo». Hay un audio adjunto pendiente de descarga.",
+      "oculta": true
+    }
+  ],
+  "escenas": [
+    {
+      "id": "apertura",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "emocion": "neutro",
+      "texto": "Hoy juzgamos un incidente en el Instituto Cuesta Arriba. ¿Quién ha puesto una falta de asistencia al acusado?",
+      "apertura": true,
+      "efecto": "golpe"
+    },
+    {
+      "id": "luis",
+      "tipo": "dialogo",
+      "personaje": "luis",
+      "emocion": "neutro",
+      "texto": "Yo. He pasado lista desde el móvil y he pulsado mi propio nombre. Llevo una mañana regular.",
+      "reaccion": {
+        "personaje": "carlos"
+      }
+    },
+    {
+      "id": "denuncia",
+      "tipo": "dialogo",
+      "personaje": "fiscal",
+      "emocion": "sonriente",
+      "texto": "A las 10:17, Carlos iba a poner la recuperación de Digitalización. Según su denuncia, Luis lo empujó por las escaleras del pabellón B.",
+      "reaccion": {
+        "personaje": "defensa"
+      }
+    },
+    {
+      "id": "estado",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "emocion": "neutro",
+      "texto": "¿Cómo se encuentra, don Carlos?"
+    },
+    {
+      "id": "carlos",
+      "tipo": "dialogo",
+      "personaje": "carlos",
+      "emocion": "seguro",
+      "texto": "El médico ha dicho que estoy bien. Eso es lo que más me preocupa.",
+      "reaccion": {
+        "personaje": "defensa"
+      },
+      "cambio": {
+        "en": 37,
+        "emocion": "nervioso"
+      }
+    },
+    {
+      "id": "susto",
+      "tipo": "dialogo",
+      "personaje": "carlos",
+      "emocion": "neutro",
+      "texto": "Por los alumnos, digo. Se han llevado un susto tremendo. Alguien gritó «¡Que no se anula, que viene un sustituto!».",
+      "reaccion": {
+        "personaje": "defensa"
+      }
+    },
+    {
+      "id": "aula",
+      "tipo": "dialogo",
+      "personaje": "luis",
+      "emocion": "neutro",
+      "texto": "Yo estaba dando clase a 1SMD. Les pedí que abrieran una ventana y uno se levantó a abrir la de verdad. Justo en ese momento sonó el golpe.",
+      "reaccion": {
+        "personaje": "carlos"
+      }
+    },
+    {
+      "id": "defensa",
+      "tipo": "dialogo",
+      "personaje": "defensa",
+      "emocion": "enfadada",
+      "texto": "El aula está en otro edificio. Si fijamos la hora y averiguamos dónde estaba Luis, podemos aclarar esto sin interrogar a la ventana.",
+      "reaccion": {
+        "personaje": "carlos"
+      }
+    },
+    {
+      "id": "elegir",
+      "tipo": "decision",
+      "personaje": "defensa",
+      "emocion": "neutro",
+      "texto": "Tengo dos maneras de comprobar la hora. ¿Por dónde empiezo?",
+      "reaccion": {
+        "personaje": "carlos"
+      },
+      "opciones": [
+        {
+          "texto": "Preguntar por el reloj",
+          "activar": "reloj",
+          "ir_a_escena": "reloj"
+        },
+        {
+          "texto": "Escuchar la megafonía",
+          "ir_a_escena": "aviso"
+        }
+      ]
+    },
+    {
+      "id": "reloj",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "emocion": "neutro",
+      "texto": "El reloj del pasillo marca las nueve menos cuarto desde 2019. El conserje dice que lo deja porque dos veces al día da una alegría.",
+      "ir_a_escena": "hora"
+    },
+    {
+      "id": "aviso",
+      "tipo": "dialogo",
+      "personaje": "fiscal",
+      "emocion": "sonriente",
+      "texto": "Se oye al conserje decir «Prueba, prueba». Después, un golpe. Y luego «Bueno, pues funciona».",
+      "reaccion": {
+        "personaje": "defensa"
+      }
+    },
+    {
+      "id": "hora",
+      "tipo": "dialogo",
+      "personaje": "defensa",
+      "emocion": "neutro",
+      "texto": "El parte del conserje y el audio de megafonía coinciden. El golpe se oye a las 10:17. Carlos, cuéntenos qué vio.",
+      "reaccion": {
+        "personaje": "carlos"
+      }
+    },
+    {
+      "id": "ronda1",
+      "tipo": "testimonio",
+      "titulo": "El primer acusado",
+      "personaje": "carlos",
+      "emocion": "seguro",
+      "reaccion": {
+        "personaje": "luis"
+      },
+      "pista": "Busca una grabación continua que sitúe a Luis a las 10:17.",
+      "fallo": "El horario por sí solo no demuestra que Luis estuviera en clase.",
+      "declaraciones": [
+        {
+          "id": "r1_1",
+          "texto": "Llevaba los exámenes en una carpeta roja. Los había impreso a una cara, para que parecieran más."
+        },
+        {
+          "id": "r1_2",
+          "texto": "A las 10:17 Luis estaba detrás de mí, en la escalera del pabellón B. Fue él quien me empujó.",
+          "contradiccion": {
+            "prueba_id": "clase",
+            "ir_a_escena": "clase",
+            "fallo": "Esa prueba no desmonta la frase. El horario por sí solo no demuestra que Luis estuviera en clase."
+          }
+        },
+        {
+          "id": "r1_3",
+          "texto": "Cuando llegó el conserje, lo primero que me preguntó fue si había manchado el suelo recién fregado."
+        }
+      ]
+    },
+    {
+      "id": "clase",
+      "tipo": "dialogo",
+      "personaje": "defensa",
+      "emocion": "triunfante",
+      "texto": "La clase se grabó para un alumno que estaba en casa. Aquí está Luis a las 10:17, de pie junto a la pizarra de 1SMD.",
+      "reaccion": {
+        "personaje": "carlos"
+      },
+      "efecto": "zoom"
+    },
+    {
+      "id": "ventana",
+      "tipo": "dialogo",
+      "personaje": "luis",
+      "emocion": "feliz",
+      "texto": "Si suben el volumen se oye «Kevin, la del navegador». Ese soy yo. Kevin es el que está cerrando la ventana.",
+      "reaccion": {
+        "personaje": "carlos"
+      }
+    },
+    {
+      "id": "cambio",
+      "tipo": "dialogo",
+      "personaje": "carlos",
+      "emocion": "seguro",
+      "texto": "Vale, vale. Me he equivocado. Ahora que lo veo bien… ¡fue Álvaro!",
+      "reaccion": {
+        "personaje": "luis",
+        "emocion": "feliz"
+      },
+      "efecto": "momento",
+      "cambio": {
+        "en": 48,
+        "emocion": "nervioso"
+      }
+    },
+    {
+      "id": "criterio",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "emocion": "sorprendido",
+      "texto": "¿En qué se parecen Luis y Álvaro?"
+    },
+    {
+      "id": "parecido",
+      "tipo": "dialogo",
+      "personaje": "carlos",
+      "emocion": "neutro",
+      "texto": "En la foto de la web, si quitas el zoom, los dos miden un centímetro.",
+      "reaccion": {
+        "personaje": "defensa"
+      }
+    },
+    {
+      "id": "entra",
+      "tipo": "dialogo",
+      "personaje": "alvaro",
+      "emocion": "feliz",
+      "texto": "Perdón, venía a traerle a Luis las llaves del coche. ¿Por qué me está leyendo mis derechos el conserje?",
+      "reaccion": {
+        "personaje": "carlos"
+      },
+      "cambio": {
+        "en": 55,
+        "emocion": "serio"
+      }
+    },
+    {
+      "id": "radio",
+      "tipo": "dialogo",
+      "personaje": "alvaro",
+      "emocion": "serio",
+      "texto": "A esa hora estaba en la biblioteca, en la radio del instituto. Me entrevistaban por lo de la impresora.",
+      "reaccion": {
+        "personaje": "carlos"
+      }
+    },
+    {
+      "id": "impresora",
+      "tipo": "dialogo",
+      "personaje": "fiscal",
+      "emocion": "neutro",
+      "texto": "¿Qué le pasó a la impresora?",
+      "reaccion": {
+        "personaje": "defensa"
+      }
+    },
+    {
+      "id": "atasco",
+      "tipo": "dialogo",
+      "personaje": "alvaro",
+      "emocion": "feliz",
+      "texto": "Imprimió a la primera. El director quiso dejar constancia.",
+      "reaccion": {
+        "personaje": "carlos"
+      }
+    },
+    {
+      "id": "archivo",
+      "tipo": "dialogo",
+      "personaje": "defensa",
+      "emocion": "neutro",
+      "texto": "La biblioteca acaba de mandar la emisión. Es la versión con vídeo. Carlos, ¿mantiene la segunda acusación?",
+      "reaccion": {
+        "personaje": "carlos"
+      },
+      "revelar": [
+        "radio"
+      ]
+    },
+    {
+      "id": "ronda2",
+      "tipo": "testimonio",
+      "titulo": "El segundo acusado",
+      "personaje": "carlos",
+      "emocion": "seguro",
+      "reaccion": {
+        "personaje": "alvaro"
+      },
+      "pista": "La voz de Álvaro podría estar grabada. ¿Hay imágenes en directo de ese minuto?",
+      "fallo": "Necesitamos ubicar a Álvaro en el momento del golpe.",
+      "declaraciones": [
+        {
+          "id": "r2_1",
+          "texto": "A las 10:17 Álvaro estaba conmigo en la escalera. Hasta me vi reflejado en sus gafas.",
+          "contradiccion": {
+            "prueba_id": "radio",
+            "ir_a_escena": "directo",
+            "fallo": "Esa prueba no desmonta la frase. Necesitamos ubicar a Álvaro en el momento del golpe."
+          }
+        },
+        {
+          "id": "r2_2",
+          "texto": "Recuerdo que oí la voz del conserje por megafonía."
+        },
+        {
+          "id": "r2_3",
+          "texto": "Se me abrió la carpeta. La pregunta tres acabó en la papelera."
+        }
+      ]
+    },
+    {
+      "id": "directo",
+      "tipo": "dialogo",
+      "personaje": "defensa",
+      "emocion": "triunfante",
+      "texto": "En el vídeo, Álvaro está en la biblioteca. A las 10:17 se oye el golpe por megafonía y él pregunta si se ha vuelto a atascar la impresora.",
+      "reaccion": {
+        "personaje": "carlos"
+      },
+      "efecto": "flash"
+    },
+    {
+      "id": "gafas",
+      "tipo": "dialogo",
+      "personaje": "alvaro",
+      "emocion": "feliz",
+      "texto": "Además, mis gafas tienen tratamiento antirreflejante. Me cobraron sesenta euros. Por fin me han servido para algo.",
+      "reaccion": {
+        "personaje": "carlos"
+      }
+    },
+    {
+      "id": "lista",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "emocion": "enfadado",
+      "texto": "Carlos, antes de que diga otro nombre, le recuerdo que el claustro lo forman cincuenta y tres personas. Tengo dentista a las cinco.",
+      "efecto": "golpe"
+    },
+    {
+      "id": "accidente",
+      "tipo": "dialogo",
+      "personaje": "carlos",
+      "emocion": "nervioso",
+      "texto": "Pues me resbalaría. El suelo estaba mojado. Fue un accidente. ¿Podemos ir cerrando lo de la baja?",
+      "reaccion": {
+        "personaje": "defensa"
+      }
+    },
+    {
+      "id": "fregona",
+      "tipo": "dialogo",
+      "personaje": "fiscal",
+      "emocion": "neutro",
+      "texto": "El conserje aclara que fregó la planta baja. La escalera no la toca desde que perdió allí una fregona. Le tiene respeto.",
+      "reaccion": {
+        "personaje": "defensa"
+      }
+    },
+    {
+      "id": "correo",
+      "tipo": "dialogo",
+      "personaje": "luis",
+      "emocion": "serio",
+      "texto": "Un segundo. Tengo un correo de Carlos en la carpeta de spam. Asunto «Por si mañana me pasa algo».",
+      "reaccion": {
+        "personaje": "carlos"
+      },
+      "efecto": "momento",
+      "revelar": [
+        "correo"
+      ]
+    },
+    {
+      "id": "adjunto",
+      "tipo": "dialogo",
+      "personaje": "defensa",
+      "emocion": "neutro",
+      "texto": "Aquí pone «archivo adjunto». ¿Hay algo más?",
+      "reaccion": {
+        "personaje": "carlos"
+      }
+    },
+    {
+      "id": "sincronizar",
+      "tipo": "dialogo",
+      "personaje": "luis",
+      "emocion": "feliz",
+      "texto": "Sí, un audio. Estaba cargando. El wifi del centro llega muy bien a la puerta del centro. En cuanto entras, se queda fuera.",
+      "reaccion": {
+        "personaje": "carlos"
+      }
+    },
+    {
+      "id": "metadatos",
+      "tipo": "dialogo",
+      "personaje": "defensa",
+      "emocion": "neutro",
+      "texto": "Ya está. El servidor confirma quién lo envió y a qué hora. Carlos, quiero que le quede muy clara la pregunta. ¿Cuándo pensó por primera vez en pedir la baja?",
+      "reaccion": {
+        "personaje": "carlos"
+      },
+      "esGiro": true,
+      "actualizar": {
+        "correo": "Correo de Carlos a Luis, recibido ayer a las 22:41. Audio adjunto, voz de Carlos: «Mañana quiero librarme de la recuperación. Voy a fingir una caída para pillar la baja. ¿Me cubres la guardia?». Luis no contestó."
+      }
+    },
+    {
+      "id": "ronda3",
+      "tipo": "testimonio",
+      "titulo": "La baja",
+      "personaje": "carlos",
+      "emocion": "nervioso",
+      "reaccion": {
+        "personaje": "defensa"
+      },
+      "pista": "Compara la hora de la caída con la fecha del audio adjunto.",
+      "fallo": "Busca algo que Carlos dijera antes de llegar al instituto.",
+      "declaraciones": [
+        {
+          "id": "r3_1",
+          "texto": "Esta mañana llevaba los exámenes en una carpeta roja."
+        },
+        {
+          "id": "r3_2",
+          "texto": "Es verdad que quería acabar pronto. Tenía una cita para cambiar las ruedas del coche."
+        },
+        {
+          "id": "r3_3",
+          "texto": "Lo de pedir la baja se me ocurrió después de caerme. Antes de las 10:17 ni lo había mencionado.",
+          "contradiccion": {
+            "prueba_id": "correo",
+            "ir_a_escena": "noche",
+            "fallo": "Esa prueba no desmonta la frase. Busca algo que Carlos dijera antes de llegar al instituto."
+          }
+        }
+      ]
+    },
+    {
+      "id": "noche",
+      "tipo": "dialogo",
+      "personaje": "defensa",
+      "emocion": "triunfante",
+      "texto": "Anoche, a las 22:41, ya le pedía a Luis que le cubriera la guardia. Y en el audio explica exactamente por qué.",
+      "reaccion": {
+        "personaje": "carlos",
+        "emocion": "nervioso"
+      },
+      "efecto": "zoom"
+    },
+    {
+      "id": "silencio",
+      "tipo": "dialogo",
+      "personaje": "carlos",
+      "emocion": "nervioso",
+      "texto": "… ¿Se oye también el final?",
+      "reaccion": {
+        "personaje": "defensa"
+      }
+    },
+    {
+      "id": "finalaudio",
+      "tipo": "dialogo",
+      "personaje": "luis",
+      "emocion": "feliz",
+      "texto": "Sí. Al final se oye «Oye, Luis, dile a mamá que el domingo vamos a comer». Carlos, creo que querías mandárselo a tu hermano.",
+      "reaccion": {
+        "personaje": "carlos",
+        "emocion": "nervioso"
+      }
+    },
+    {
+      "id": "confesion",
+      "tipo": "dialogo",
+      "personaje": "carlos",
+      "emocion": "nervioso",
+      "texto": "Vale. Me tiré yo a propósito para pillar la baja. Nadie me empujó. Cuando me preguntaron quién había sido, me entró el pánico y solté el primer nombre que se me ocurrió.",
+      "reaccion": {
+        "personaje": "defensa"
+      }
+    },
+    {
+      "id": "segundo",
+      "tipo": "dialogo",
+      "personaje": "alvaro",
+      "emocion": "serio",
+      "texto": "¿Y yo?",
+      "reaccion": {
+        "personaje": "carlos"
+      }
+    },
+    {
+      "id": "respuesta",
+      "tipo": "dialogo",
+      "personaje": "carlos",
+      "emocion": "nervioso",
+      "texto": "Tú fuiste el segundo. Lo siento.",
+      "reaccion": {
+        "personaje": "defensa"
+      }
+    },
+    {
+      "id": "relojfinal",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "emocion": "neutro",
+      "texto": "Son las nueve menos cuarto. El reloj del pasillo acaba de acertar. Se me ha pasado la hora del dentista, pero me alegro por el conserje.",
+      "si": "reloj"
+    },
+    {
+      "id": "fallo",
+      "tipo": "dialogo",
+      "personaje": "juez",
+      "emocion": "enfadado",
+      "texto": "Luis y Álvaro quedan absueltos. Por sus dos denuncias falsas, este juzgado de barrio condena a Carlos a una temporada en la cárcel.",
+      "efecto": "golpe"
+    },
+    {
+      "id": "epilogo",
+      "tipo": "dialogo",
+      "personaje": "carlos",
+      "emocion": "nervioso",
+      "texto": "Primer día en la cárcel. Me han apuntado a un curso para aprovechar el tiempo. A ver qué toca hoy… Digitalización.",
+      "fondo": "aula.png",
+      "apertura": true
+    },
+    {
+      "id": "final",
+      "tipo": "victoria",
+      "personaje": "luis",
+      "emocion": "feliz",
+      "texto": "Buenos días, Carlos. Soy tu profesor. Guarda el móvil y saca un boli. Hoy es la recuperación.",
+      "veredicto": "¡Absueltos!",
+      "fondo": "aula.png"
+    },
+    {
+      "id": "derrota",
+      "tipo": "derrota",
+      "personaje": "juez",
+      "emocion": "enfadado",
+      "texto": "Se aplaza el juicio. La defensa tendrá que repetir Digitalización. Y esta vez quiero el trabajo en PDF, no una foto del monitor metida en un Word.",
+      "efecto": "golpe"
+    }
+  ]
+}
